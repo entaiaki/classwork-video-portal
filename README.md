@@ -2,6 +2,8 @@
 
 ## 放映簿 · Frame Index demo
 
+![放映簿桌面预览](docs/frame-index-preview.webp)
+
 在此分支运行 `npm run dev`，打开 [中文预览](http://127.0.0.1:7100/studio/) 或 [English preview](http://127.0.0.1:7100/studio/?lang=en)。预览使用同一份 `data/works.json` 和原样片，支持状态筛选、键盘播放和中英切换。旧主题仍可从 `index-cn.html?v=paper` 进入。
 
 **Ticket**: CW-PORTAL-VIDEO-20261109-01  
