@@ -35,12 +35,13 @@ const MIME = {
 createServer(async (req, res) => {
   try {
     const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    let path = normalize(join(root, url === "/" ? "/index-cn.html" : url));
+    const rel = url === "/" ? "index-cn.html" : url.replace(/^\/+/, "");
+    let path = normalize(join(root, rel));
     if (!path.startsWith(root)) {
       res.writeHead(403).end("Forbidden");
       return;
     }
-    if (url.endsWith("/")) path = join(path, "index.html");
+    if (url.endsWith("/") && url !== "/") path = join(path, "index.html");
     const body = await readFile(path);
     res.writeHead(200, {
       "content-type": MIME[extname(path).toLowerCase()] || "application/octet-stream",

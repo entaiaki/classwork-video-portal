@@ -1,59 +1,62 @@
-# Classwork Video Portal · 班作品视频门户
+# 长卷首页 · 课作门户
 
-**Ticket**: CW-PORTAL-VIDEO-20261109-01  
 **Phase**: video-only (website links reserved, not clickable)  
-**Primary demo page**: `index-cn.html`  
-**Current shell (R9 preview)**: four themes on the R8 scroll narrative — 纸面 / 几何 / 舞台 / 编辑. Motion (`--sheet` / `--lock`, reveal, pointer, cover-to-player) is kept and reinterpreted per theme. This branch is a comparison draft. **Do not merge it to `main`.** GitHub Pages publishes from `main/`, so a merge would go live before a theme is chosen.
+**This branch** is a long-scroll homepage preview of the classwork portal. It is **not** Frame Index, and it does not use a `studio/` path. **Do not merge it to `main`.** Do not update GitHub Pages. Pages publishes from `main/`, so a merge would go live. If something goes wrong, revert to `1e1ac92d6404` — do not “align” this branch to current `main`.
 
-### Theme previews
+## Pages
 
-Switcher in the header. The choice is a query on the static page (no server routes):
+The homepage is a long scroll for **班作品视频 / Class group videos** only. A work interior reuses the four-theme browser (hero, reel, groups, All / Playable / Pending, 纸面 / 几何 / 舞台 / 编辑).
+
+| Surface | Chinese | English |
+|---|---|---|
+| Long-scroll homepage | `index-cn.html` | `index.html` |
+| 班作品视频 / Class group videos | `work-cn.html?w=class` | `work.html?w=class` |
+
+班作品视频 keeps the ten slots in `data/works.json` (Taste sample + empty groups). Applied Psychology / Assignment Two is a separate assignment and is **not** part of this portal.
+
+Language is the HTML file. Theme, work, and filter stay in the query, so they survive the trip between the homepage and a work: `work-cn.html?w=class&v=stage`. Editorial contrast is `c=dark` (default) or `c=light`.
 
 | Theme | Query |
 |---|---|
-| 纸面 Paper | `?v=paper` (default) |
-| 几何 Geometry | `?v=geometry` |
-| 舞台 Stage | `?v=stage` |
-| 编辑 Editorial | `?v=editorial` |
+| 纸面 Paper | `v=paper` (default) |
+| 几何 Geometry | `v=geometry` |
+| 舞台 Stage | `v=stage` |
+| 编辑 Editorial | `v=editorial` |
 
-Filter and language stay in the URL: `?v=stage&f=playable` on `index-cn.html` or `index.html`. Editorial contrast is `c=dark` (default) or `c=light`.
+The field color is the existing ink-teal `#0e3436`. Fonts are **self-hosted** OFL faces in `assets/fonts/` (Fraunces, Plus Jakarta Sans, Noto Sans SC, Noto Serif SC, IBM Plex Mono, and the theme faces Syne, Oswald, Outfit). Pages must not request Google Fonts, jsDelivr, or cdnjs for typography. System stacks remain as fallback. See `assets/fonts/README.md`.
 
-```text
-http://127.0.0.1:7100/index-cn.html?v=paper
-http://127.0.0.1:7100/index-cn.html?v=geometry
-http://127.0.0.1:7100/index-cn.html?v=stage
-http://127.0.0.1:7100/index.html?v=editorial&c=light
-```
-
-Stage color is original ink-teal `#0e3436` (not a blue brand). Fonts are OFL faces served by Google Fonts (Syne, Plus Jakarta Sans, Oswald, Outfit, Fraunces, Noto Sans SC, Noto Serif SC, IBM Plex Mono).
-
+The portal mark is `assets/img/portal-mark.svg` (ink-teal compass). It is not a Frame Index wordmark.
 
 ## Open locally
 
-### Recommended
+No build step. From this folder:
 
 ```bash
 npm run dev
 ```
 
-Serves the folder on http://127.0.0.1:7100/ (`/` is the Chinese page). No build step.
+Serves http://127.0.0.1:7100/ (`/` is the Chinese long-scroll homepage).
 
 ```bash
 python -m http.server 8765
 ```
 
-Then open:
+- Chinese homepage: http://127.0.0.1:8765/index-cn.html
+- English homepage: http://127.0.0.1:8765/index.html
+- Class videos, paper: http://127.0.0.1:8765/work-cn.html?w=class&v=paper
+- English editorial, light: http://127.0.0.1:8765/work.html?w=class&v=editorial&c=light
 
-- Chinese: http://127.0.0.1:8765/index-cn.html
-- English: http://127.0.0.1:8765/index.html
+Do not use the public Pages site to preview this branch. Do not use `file://` as the main verification path.
 
 ### file:// notes
 
-You can open `index-cn.html` directly in a browser. Some browsers block `fetch("data/works.json")` under `file://`. If the page shows a load-failure message, use the http.server method above (this is the official smoke path).
+Some browsers block `fetch` of the JSON catalogs under `file://`. If a work interior shows a load-failure message, use the http.server method above.
 
 ## Data
 
-The ten work sections are driven by `data/works.json`:
+Class group slots are driven by `data/works.json`.
+
+`works.json`:
 
 - `meta.*` — course / term / instructor / note (placeholders OK)
 - `groups[]` — exactly 10 slots (`slot` 1–10); `status`: `ready` | `empty` | `broken`
@@ -87,7 +90,7 @@ Do **not** put a `.md` path into `video.src`. The Taste card uses a portal-gener
 
 ## HOOTL
 
-Public GitHub Pages, making the repo public, posting to class chat, or merging into a user main branch requires **user approval** and a separate dispatcher envelope. This folder is a box working copy only.
+Do not merge this preview into `main`, and do not change GitHub Pages, until the owner approves. Pages publishes from `main/`, so a merge would go live. Keep this line isolated from Frame Index on current `main`.
 
 ## Self-check
 
