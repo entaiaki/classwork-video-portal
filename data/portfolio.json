@@ -1,0 +1,200 @@
+{
+  "projects": [
+    {
+      "id": "shuyi",
+      "title": {
+        "zh": "述忆",
+        "en": "ShuYi"
+      },
+      "category": {
+        "zh": "口述记忆",
+        "en": "Oral history"
+      },
+      "summary": {
+        "zh": "从家中最年长的人讲起。一场关于记忆、产品与商业选择的课堂陈述。",
+        "en": "A presentation that starts with the oldest person in the family and traces an idea from memory to product."
+      },
+      "recorded": null,
+      "cover": "media/works/shuyi/cover.jpg",
+      "sourceGroup": "g01"
+    },
+    {
+      "id": "tea-mate",
+      "title": {
+        "zh": "TEA:MATE",
+        "en": "TEA:MATE"
+      },
+      "recorded": "2026-11-13",
+      "category": {
+        "zh": "跨文化茶体验",
+        "en": "Cross-cultural tea experience"
+      },
+      "summary": {
+        "zh": "一杯茶，如何让不同文化背景的客人读懂同一个故事？团队从体验设计讲到活动定价。",
+        "en": "How can a cup of tea tell a story across cultures? The team moves from the guest experience to campaign pricing."
+      },
+      "cover": "media/works/tea-mate/tea-experience.jpg",
+      "featured": "tea-experience",
+      "segments": [
+        {
+          "id": "tea-experience",
+          "title": {
+            "zh": "从哲学到茶体验",
+            "en": "From philosophy to tea"
+          },
+          "note": {
+            "zh": "扫码后选择体验路径，跟随故事认识茶。",
+            "en": "Follow the guest journey from a QR scan to a choice of stories."
+          },
+          "seconds": 43,
+          "video": "media/works/tea-mate/tea-experience.mp4",
+          "cover": "media/works/tea-mate/tea-experience.jpg"
+        },
+        {
+          "id": "campaign-model",
+          "title": {
+            "zh": "活动如何定价",
+            "en": "Pricing the campaign"
+          },
+          "note": {
+            "zh": "团队用活动方案说明服务范围和定价。",
+            "en": "The team presents the scope and price of its campaign packages."
+          },
+          "seconds": 35,
+          "video": "media/works/tea-mate/campaign-model.mp4",
+          "cover": "media/works/tea-mate/campaign-model.jpg"
+        }
+      ]
+    },
+    {
+      "id": "civilization-voyage",
+      "title": {
+        "zh": "文明航程",
+        "en": "Civilization Voyage"
+      },
+      "recorded": "2026-11-06",
+      "category": {
+        "zh": "互动叙事",
+        "en": "Interactive narrative"
+      },
+      "summary": {
+        "zh": "从课堂投影进入游戏现场，看《文明航程》如何把哲学讨论带进可操作的场景。",
+        "en": "A live game demonstration takes a philosophical discussion from the classroom into a playable world."
+      },
+      "cover": "media/works/civilization-voyage/gameplay.jpg",
+      "featured": "gameplay",
+      "segments": [
+        {
+          "id": "gameplay",
+          "title": {
+            "zh": "进入《文明航程》",
+            "en": "Entering Civilization Voyage"
+          },
+          "note": {
+            "zh": "启动画面与现场游戏演示。",
+            "en": "The title screen and the live gameplay demonstration."
+          },
+          "seconds": 45,
+          "video": "media/works/civilization-voyage/gameplay.mp4",
+          "cover": "media/works/civilization-voyage/gameplay.jpg"
+        }
+      ]
+    },
+    {
+      "id": "common-ground",
+      "title": {
+        "zh": "四境共生",
+        "en": "The Common Ground"
+      },
+      "recorded": "2026-10-09",
+      "category": {
+        "zh": "游戏化学习",
+        "en": "Game-based learning"
+      },
+      "summary": {
+        "zh": "把「天下大同」放进四个境域，看看游戏里的资源分配与合作机制如何呈现这个想法。",
+        "en": "Four realms turn the idea of Datong into a game about sharing resources and making decisions together."
+      },
+      "cover": "media/works/common-ground/four-realms.jpg",
+      "featured": "four-realms",
+      "segments": [
+        {
+          "id": "four-realms",
+          "title": {
+            "zh": "四境与大同",
+            "en": "Four realms and Datong"
+          },
+          "note": {
+            "zh": "从题名画面进入作品的四境。",
+            "en": "The title sequence introduces the four realms."
+          },
+          "seconds": 44,
+          "video": "media/works/common-ground/four-realms.mp4",
+          "cover": "media/works/common-ground/four-realms.jpg"
+        },
+        {
+          "id": "game-mechanics",
+          "title": {
+            "zh": "游戏如何体现大同",
+            "en": "Datong in the game mechanics"
+          },
+          "note": {
+            "zh": "团队解释游戏机制与大同理念的关系。",
+            "en": "The presentation connects the rules of the game to the idea of Datong."
+          },
+          "seconds": 34,
+          "video": "media/works/common-ground/game-mechanics.mp4",
+          "cover": "media/works/common-ground/game-mechanics.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tianren",
+      "title": {
+        "zh": "TIANREN",
+        "en": "TIANREN"
+      },
+      "recorded": "2026-09-18",
+      "category": {
+        "zh": "情境化冥想",
+        "en": "Guided stillness"
+      },
+      "summary": {
+        "zh": "从「天人合一」谈起，演示一款会根据当下处境提供静心引导的 AI 助手。",
+        "en": "From the idea of Tian Ren He Yi to an AI assistant for context-aware guided stillness."
+      },
+      "cover": "media/works/tianren/guided-stillness.jpg",
+      "featured": "guided-stillness",
+      "segments": [
+        {
+          "id": "philosophy",
+          "title": {
+            "zh": "天人合一",
+            "en": "Tian Ren He Yi"
+          },
+          "note": {
+            "zh": "拆开天、人、合一三个概念，说明设计的文化起点。",
+            "en": "The presentation unpacks the cultural starting point behind the design."
+          },
+          "seconds": 34,
+          "video": "media/works/tianren/philosophy.mp4",
+          "cover": "media/works/tianren/philosophy.jpg"
+        },
+        {
+          "id": "guided-stillness",
+          "title": {
+            "zh": "情境化静心引导",
+            "en": "Context-aware guidance"
+          },
+          "note": {
+            "zh": "通过焦虑情境下的示例，介绍 TIANREN 的引导方式。",
+            "en": "An example of responding to anxiety introduces the agent’s guidance."
+          },
+          "seconds": 40,
+          "video": "media/works/tianren/guided-stillness.mp4",
+          "cover": "media/works/tianren/guided-stillness.jpg"
+        }
+      ]
+    }
+  ]
+}

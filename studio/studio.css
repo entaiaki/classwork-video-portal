@@ -145,3 +145,14 @@ dialog::backdrop { background: rgb(14 12 23 / .82); }
   .poster.portrait #feature-cover { border-width: 4px; }
   .poster.portrait #poster-word { font-size: clamp(3.1rem, 13vw, 6rem); }
 }
+
+#project-summary { max-width: 50rem; margin-top: 14px; color: var(--muted); line-height: 1.65; }
+.project-detail .stats dt { white-space: nowrap; }
+.project-detail .status { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.project-detail .work { padding-block: 10px; }
+@media (max-width: 500px) {
+  .mast .nav-index { display: none; }
+  .project-detail h1 { overflow-wrap: anywhere; }
+}
+
+.cut-thumb { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; }

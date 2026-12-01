@@ -1,14 +1,24 @@
 # Classwork Video Portal · 班作品视频门户
 
-## 放映簿 · Frame Index
+## Maya 作品放映室
 
-[打开作品集](https://entaiaki.github.io/classwork-video-portal/) · [English](https://entaiaki.github.io/classwork-video-portal/studio/?lang=en)
+[作品首页](https://entaiaki.github.io/classwork-video-portal/) · [English](https://entaiaki.github.io/classwork-video-portal/?lang=en) · [Cursor R10 旧版](https://entaiaki.github.io/classwork-video-portal/archive/cursor-r10/index-cn.html)
 
-![《述忆》放映页](docs/frame-index-preview.webp)
+![作品放映室首页](docs/collection-preview.webp)
 
-首期展示《述忆》课堂实录选辑，收录文化内核、从价值到产品、三段产品展示、商业价值和结语。每段 30 秒，合计 3 分 30 秒。点击播放后可从菜单跳到任一选段。展示清单来自 `data/works.json`，另外九个展位待提交。
+首页按作品浏览。点击封面进入「放映簿」，可播放现场选段。目录支持中英文和作品直达链接。
 
-本机运行 `npm run dev` 后打开 `http://127.0.0.1:7100/`。公共首页和 `studio/` 均进入放映簿，原四套主题仍可从 `index-cn.html?v=paper` 和 `themes-en.html?v=paper` 查看。独立作业预览在 `a2/`。
+| 作品 | 录像日期 | 选段 |
+| --- | --- | --- |
+| 述忆 | — | 7 |
+| TEA:MATE | 2026-11-13 | 2 |
+| 文明航程 | 2026-11-06 | 1 |
+| 四境共生 | 2026-10-09 | 2 |
+| TIANREN | 2026-09-18 | 2 |
+
+`data/portfolio.json` 管理作品、日期、双语文字、各段视频与封面。《述忆》的章节沿用 `data/works.json`。媒体保存在 `media/works/`。GitHub Pages 从 `design/portfolio-screenings` 分支根目录发布。
+
+[原放映簿](https://entaiaki.github.io/classwork-video-portal/studio/) 与 [作业二](https://entaiaki.github.io/classwork-video-portal/a2/) 均有独立地址。四套主题可从 `index-cn.html?v=paper` 或 `themes-en.html?v=paper` 访问。
 
 ### Theme previews
 
@@ -49,8 +59,8 @@ python -m http.server 8765
 
 Then open:
 
-- Chinese: http://127.0.0.1:8765/studio/
-- English: http://127.0.0.1:8765/studio/?lang=en
+- Chinese: http://127.0.0.1:8765/
+- English: http://127.0.0.1:8765/?lang=en
 
 ### file:// notes
 
@@ -58,7 +68,7 @@ You can open `index-cn.html` directly in a browser. Some browsers block `fetch("
 
 ## Data
 
-The ten work sections are driven by `data/works.json`:
+The ten slots in the previous screening room are driven by `data/works.json`:
 
 - `meta.*` — course / term / instructor / note (placeholders OK)
 - `groups[]` — exactly 10 slots (`slot` 1–10); `status`: `ready` | `empty` | `broken`

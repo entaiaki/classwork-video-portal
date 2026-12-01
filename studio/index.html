@@ -8,6 +8,7 @@
   <link rel="icon" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="studio.css">
   <script src="film.js" defer></script>
+  <script src="../assets/js/collection.js" defer></script>
   <script src="studio.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
         <span>FRAME<span class="brand-light">INDEX</span></span>
       </a>
       <nav>
+        <a id="all-projects" href="../" data-en="All projects">全部作品</a>
         <a class="nav-index" href="#index" data-en="Works index">作品索引</a>
         <button id="language" type="button" aria-label="Switch to English">EN</button>
       </nav>
@@ -30,10 +32,11 @@
       <div>
         <p class="eyebrow"><span class="registration" aria-hidden="true"></span> CLASSWORK VIDEO PORTAL</p>
         <h1 id="title" data-en="Classwork films">班级作品集</h1>
+        <p id="project-summary" hidden></p>
       </div>
       <dl id="stats" class="stats" hidden>
-        <div><dt data-en="Available">可播放</dt><dd id="available-count"></dd></div>
-        <div><dt data-en="Pending">待提交</dt><dd id="pending-count"></dd></div>
+        <div><dt id="ready-label" data-en="Available">可播放</dt><dd id="available-count"></dd></div>
+        <div id="pending-stat"><dt data-en="Pending">待提交</dt><dd id="pending-count"></dd></div>
       </dl>
     </section>
 
@@ -59,7 +62,7 @@
     </section>
     <section id="index" aria-labelledby="index-title">
       <div class="index-head">
-        <h2 id="index-title"><span data-en="Works index">作品索引</span><sup id="group-count"></sup></h2>
+        <h2 id="index-title"><span id="index-label" data-en="Works index">作品索引</span><sup id="group-count"></sup></h2>
         <div class="filters" role="group" aria-labelledby="index-title">
           <button type="button" data-filter="all" aria-pressed="true" data-en="All">全部</button>
           <button type="button" data-filter="playable" aria-pressed="false" data-en="Playable">可播放</button>

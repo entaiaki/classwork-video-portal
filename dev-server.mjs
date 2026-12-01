@@ -36,11 +36,6 @@ const MIME = {
 createServer(async (req, res) => {
   try {
     const request = new URL(req.url, "http://x");
-    if (request.pathname === "/") {
-      const entry = request.searchParams.has("v") ? "index-cn.html" : "studio/index.html";
-      res.writeHead(302, { location: "/" + entry + request.search }).end();
-      return;
-    }
     const url = decodeURIComponent(request.pathname);
     let path = normalize(join(root, url));
     if (!path.startsWith(root)) {
@@ -82,5 +77,5 @@ createServer(async (req, res) => {
     res.writeHead(404).end("Not found");
   }
 }).listen(port, host, () => {
-  console.log(`portal-video preview → http://${host}:${port}/studio/`);
+  console.log(`portal-video preview → http://${host}:${port}/`);
 });

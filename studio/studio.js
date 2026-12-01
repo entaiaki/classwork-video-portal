@@ -18,7 +18,9 @@
   const asset = path => window.framePreview?.assets?.[path] || new URL(path, new URL("../", document.baseURI)).href;
   const mediaSource = group => (sample(group) && window.framePreview?.video) || asset(group.video.src);
   const clock = seconds => Math.floor(seconds / 60) + ":" + number(Math.floor(seconds % 60));
-  let chapters = [];
+  const workId = query.get("work");
+  let project, missing = false, chapters = [], files = [];
+  if (workId) filter = "all";
   const unavailable = () => tr("视频暂时无法播放。请稍后再试。", "This video is unavailable. Please try again later.");
   const status = group => ready(group) ? tr("可播放", "Playable") : pending(group) ? tr("待提交", "Pending") : tr("不可播放", "Unavailable");
   const show = (element, display) => { element.hidden = !display; };
@@ -42,8 +44,9 @@
     const isSample = sample(featured);
     const portrait = featured.cover_layout === "portrait";
     const customCover = !!featured.cover && !featured.cover.endsWith("/placeholder-cover.svg");
-    $("poster-id").textContent = slotLabel(featured) + "  /  " + tr("试映", "SCREENING");
-    $("feature-no").textContent = slotLabel(featured);
+    const label = project ? (project.sourceGroup ? "FILM" : "CUT " + number(featured.slot)) : slotLabel(featured);
+    $("poster-id").textContent = label + "  /  " + tr("试映", "SCREENING");
+    $("feature-no").textContent = label;
     $("feature-name").textContent = name(featured);
     $("feature-description").textContent = isSample
       ? tr("这段无声短片用来测试放映效果，由作品门户提供。", "A silent test film made for the portal’s first screening.")
@@ -65,17 +68,27 @@
   }
   function play(group, clicked) {
     if (!ready(group)) return;
-    trigger = clicked;
-    $("player-title").textContent = name(group);
+    const dialog = $("player");
+    const video = $("video");
+    if (!dialog.open) trigger = clicked;
+    $("player-title").textContent = project?.sourceGroup ? project.title[lang] : name(group);
     $("video-error").hidden = true;
     chapters = group.video.chapters || [];
+    files = !chapters.length && project?.groups.length > 1 ? project.groups : [];
     const select = $("chapter");
-    select.replaceChildren(...chapters.map((part, i) => new Option(clock(part.start) + "　" + part[lang], String(i))));
-    show($("chapter-picker"), chapters.length > 0);
-    $("video").src = mediaSource(group);
-    $("player").showModal();
-    $("close").focus();
-    $("video").play().catch(() => { /* Native controls allow another play attempt. */ });
+    const options = chapters.length
+      ? chapters.map((part, i) => new Option(clock(part.start) + "　" + part[lang], String(i)))
+      : files.map((part, i) => new Option(name(part), String(i)));
+    select.replaceChildren(...options);
+    if (files.length) select.selectedIndex = files.indexOf(group);
+    show($("chapter-picker"), options.length > 0);
+    video.onloadedmetadata = group.startAt ? () => { video.currentTime = group.startAt; } : null;
+    video.src = mediaSource(group);
+    if (!dialog.open) {
+      dialog.showModal();
+      $("close").focus();
+    }
+    video.play().catch(() => { /* Native controls allow another play attempt. */ });
   }
   function renderIndex() {
     for (const b of filters) b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
@@ -84,7 +97,14 @@
       const row = make("li", "work" + (ready(group) ? " ready" : ""));
       const description = pending(group) ? "" : sample(group) ? tr("门户试映样片", "Portal test film") : title(group);
       row.append(make("span", "row-num", number(group.slot)), make("span", "row-name", name(group)),
-                 make("span", "row-title", description), make("span", "status", status(group)));
+                 make("span", "row-title", project?.sourceGroup ? clock(group.startAt) : description),
+                 make("span", "status", project ? clock(group.seconds) : status(group)));
+      if (project && !project.sourceGroup) {
+        const thumb = new Image();
+        thumb.src = asset(group.cover); thumb.alt = ""; thumb.loading = "lazy";
+        thumb.className = "cut-thumb";
+        row.firstElementChild.replaceChildren(thumb);
+      }
       if (ready(group)) {
         const btn = make("button", "row-play");
         btn.type = "button";
@@ -96,7 +116,8 @@
       return row;
     });
     $("works").replaceChildren(...rows);
-    $("feedback").textContent = failed
+    $("feedback").textContent = missing ? tr("这个作品链接已失效。请从全部作品重新选择。", "This project link is unavailable. Choose a film from All projects.")
+      : failed
       ? tr("无法读取作品清单。请通过本地预览地址打开此页。", "The works list could not load. Open this page through the local preview server.")
       : loaded && !rows.length ? tr("这一分类暂时没有作品。", "No works in this category yet.") : "";
   }
@@ -110,6 +131,23 @@
     $("group-count").textContent = loaded ? number(groups.length) : "";
     $("available-count").textContent = number(groups.filter(ready).length);
     $("pending-count").textContent = number(groups.filter(pending).length);
+    const home = new URL("../", document.baseURI);
+    if (lang === "en") home.searchParams.set("lang", "en");
+    if (project) home.hash = project.id;
+    $("all-projects").href = home.href;
+    if (workId) {
+      document.body.classList.add("project-detail");
+      const heading = project?.title[lang] || (missing ? tr("找不到这部作品", "Project not found") : tr("作品放映室", "Screening room"));
+      document.title = heading + " · Frame Index";
+      $("title").textContent = heading;
+      $("index-label").textContent = tr("作品片段", "Project excerpts");
+      document.querySelector(".nav-index").textContent = tr("片段目录", "Excerpts");
+      $("ready-label").textContent = tr("可播放片段", "Excerpts");
+      $("project-summary").textContent = project?.summary[lang] || "";
+      show($("project-summary"), !!project);
+      show($("pending-stat"), false);
+      show(document.querySelector(".filters"), false);
+    }
     show($("stats"), loaded);
     renderFeature();
     renderIndex();
@@ -129,7 +167,12 @@
     $("film").hidden = false;
   });
   $("chapter").addEventListener("change", () => {
-    const part = chapters[Number($("chapter").value)];
+    const index = Number($("chapter").value);
+    if (files.length) {
+      play(files[index], $("chapter"));
+      return;
+    }
+    const part = chapters[index];
     if (part) $("video").currentTime = part.start;
   });
   $("video").addEventListener("timeupdate", () => {
@@ -146,12 +189,22 @@
   $("close").addEventListener("click", () => $("player").close());
   $("player").addEventListener("click", e => { if (e.target === $("player")) $("player").close(); });
   $("player").addEventListener("close", () => {
-    chapters = [];
+    chapters = []; files = [];
+    $("video").onloadedmetadata = null;
     $("video").pause(); $("video").removeAttribute("src"); $("video").load();
     trigger?.focus({ preventScroll: true });
   });
   async function boot() {
     try {
+      if (workId) {
+        project = (await window.FrameCollection.load()).find(item => item.id === workId);
+        if (project) {
+          groups = project.groups; featured = project.feature; loaded = true;
+        } else {
+          missing = true;
+        }
+        render(); return;
+      }
       let data = window.framePreview?.data;
       if (!data) {
         const res = await fetch(asset("data/works.json"));

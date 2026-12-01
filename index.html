@@ -3,12 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>放映簿 · 班级作品集</title>
+  <meta name="theme-color" content="#1927cc">
+  <meta name="description" content="Maya 课堂作品集。观看项目陈述、游戏演示和互动体验的现场选段。">
+  <title>Maya 作品放映室 · Frame Index</title>
   <script>
-    const query = new URLSearchParams(location.search);
-    const page = query.has("v") ? "themes-en.html" : "studio/";
-    location.replace(page + location.search + location.hash);
+    if (new URLSearchParams(location.search).has("v")) location.replace("themes-en.html" + location.search + location.hash);
   </script>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/collection.css">
+  <script defer src="assets/js/collection.js"></script>
+  <script defer src="assets/js/showcase.js"></script>
 </head>
-<body><p><a href="studio/">进入放映簿 · Open Frame Index</a></p></body>
-</html>
+<body id="top">
+  <a class="skip" href="#works" data-en="Skip to projects">跳到作品</a>
+  <header class="blue">
+    <nav class="nav shell" aria-label="Main">
+      <a class="wordmark" href="#top" aria-label="Frame Index"><i aria-hidden="true"></i>FRAME<span>INDEX</span></a>
+      <a class="nav-works" href="#works" data-en="Projects">作品目录</a>
+      <button id="lang" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+    <div class="hero shell">
+      <div class="hero-copy">
+        <p class="kicker"><i class="bracket" aria-hidden="true"></i> MAYA / CLASSWORK FILMS</p>
+        <h1><span>Maya</span><strong data-en="Screening room">作品放映室</strong></h1>
+        <p class="intro" data-en="Five class projects, from oral history and shared worlds to a cup of tea. Watch the original presentations and live demos.">从口述记忆、共建世界，到一杯茶的跨文化体验。看五部课堂作品如何被讲述、被演示。</p>
+        <a class="hero-cta" href="#works" data-en="Browse all projects">浏览全部作品</a>
+      </div>
+      <div class="hero-exhibit">
+        <a id="feature-link" class="slide" href="studio/?work=shuyi">
+          <div class="slide-photo"><img id="hero-image" src="media/works/shuyi/cover.jpg" alt="" fetchpriority="high"></div>
+          <div class="slide-caption"><span><small data-en="Featured project">当前放映</small><b id="hero-name">述忆</b></span><i class="play-symbol" aria-hidden="true"></i></div>
+        </a>
+        <div id="selector" class="selector" aria-label="Featured projects"></div>
+      </div>
+    </div>
+  </header>
+  <main class="paper" id="works">
+    <div class="shell">
+      <header class="archive-head"><div><p class="kicker">MAYA / FILM INDEX</p><h2 data-en="Projects">全部作品</h2></div><span id="total"></span></header>
+      <div class="archive-layout">
+        <nav class="directory" id="directory" aria-label="Project index"></nav>
+        <div id="projects" aria-live="off"></div>
+      </div>
+      <p id="load-status" role="status"></p>
+      <noscript>请启用 JavaScript 查看目录，或<a href="studio/">打开原放映簿</a>。</noscript>
+    </div>
+  </main>
+  <footer><div class="shell foot"><a class="wordmark" href="#top"><i aria-hidden="true"></i>FRAME<span>INDEX</span></a>
+    <nav aria-label="Archive"><a href="studio/" data-en="Previous screening room">原放映簿</a><a href="archive/cursor-r10/index-cn.html" data-en="Cursor edition">Cursor 旧版</a><a href="a2/" data-en="Assignment Two">作业二</a><a href="#top" data-en="Back to top">回到顶部</a></nav>
+  </div></footer>
+</body></html>
