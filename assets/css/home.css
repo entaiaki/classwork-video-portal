@@ -1,4 +1,4 @@
-/* Homepage — studio long scroll.
+/* 长卷首页 / Long-scroll homepage.
    Ink-teal field, then a paper sheet. Original mark, no borrowed brand color. */
 
 :root {
@@ -235,6 +235,10 @@ a:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+.plate:only-child {
+  grid-column: 1 / -1;
+  max-width: 36rem;
 }
 .plate {
   display: flex;

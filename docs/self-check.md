@@ -529,3 +529,65 @@ Chrome CDP 复验（http.server :8766，计算样式）：
 
 **Unchanged**: `data/works.json` sha `d1dad598`. Empty covers stay non-buttons. `website_url` stays grey reserve copy. Player ids unchanged. No React, no runtime CDN.
 
+
+---
+
+## R10 接续 · CW-PORTAL-R10-IA-CONT-20261130-01（2026-11-30 America/Los_Angeles）
+
+**Baseline**: `1e1ac92d6404`（`cursor/portal-r10-ia-home-02bf`）。工作分支 `coursework/portal-r10-ia-cont-20261130`。对照副本 `/workspace/coursework/portal-r10-ia-preview` 未改。
+
+本段只追加，不改写上方历史段落。调度补订（撤 A2）覆盖此前「应用心理学 / Assignment Two 挂靠」口径。
+
+### Fonts
+
+四页去掉 Google Fonts 的 `preconnect` / `stylesheet`，改为 `assets/css/fonts.css` 本地 `@font-face`。西文 OFL 面来自官方源 woff2 / 变量字体转 woff2；Noto Sans SC（400/500/700/900）与 Noto Serif SC（600/700）按页面 + `data/works.json` + 脚本用字做子集，未整包入仓。许可见 `assets/fonts/licenses/`，说明见 `assets/fonts/README.md`。
+
+本地 `npm run dev`（http://127.0.0.1:7100/）Network：无 `fonts.googleapis.com` / `fonts.gstatic.com` / jsDelivr / cdnjs 字体请求；本地 `assets/fonts/*.woff2` 生效。系统栈 fallback 保留。无新的 npm 运行时依赖，无 React，无分析 SDK。
+
+### Naming
+
+对外与仓库口径改为「长卷首页 / 课作门户」，不再称 studio homepage。`assets/img/studio-mark.svg` 已重命名为 `assets/img/portal-mark.svg`（墨青罗盘保留，未改成 FRAME INDEX 字标）。`home.css` / `theme-paper.css` 头注释已去掉 studio / Paper Studio。README 写明字体自托管、本地预览、禁止合 `main` / 禁止推 Pages、与 Frame Index 隔离。
+
+### Filter computed style
+
+保留 `.work-section[hidden], .rail-item[hidden], … { display: none !important; }`。验收以 `getComputedStyle(el).display === "none"` 为准，未改成按过滤从 DOM 删除槽位。
+
+Chrome headless（http://127.0.0.1:7100/）中英班作品纸面：
+
+| 分段 | 结果 |
+|---|---|
+| 全部 | DOM 与可见均为 10 行 |
+| 可播放 | 仅 1 个 Ready 可见；9 个 Empty 的计算样式为 `none` |
+| 待提交 | 9 个 Empty 可见、无 Ready 级播钮；Taste 行为 `none` |
+| 切回全部 | 仍 10 行在 DOM 且可见 |
+
+纸面 / 几何 / 舞台 / 编辑下「可播放」抽检：隐藏行计算样式均为 `none`。舞台场色为墨青 `#0e3436`。
+
+### Empty-filter count 00/00
+
+心理页已从本分支移除，不再有「心理可播放空筛」场景。代码不再依赖 `applied-psychology.json` / `w=psych`。可见数为 0 时（班作品过滤若出现空筛，或用空目录拦截复现）计数为 `00/00`，并显示「此筛选下没有条目」；10 个槽仍留在 DOM。
+
+`?w=psych` 不请求已删除的数据文件，并显示「没有这件作品」。
+
+### Branch / isolation
+
+- 父提交为 `1e1ac92d6404`。未从现行 `main` 起步，未变基 / cherry-pick Frame Index 提交。
+- 仓内无课作侧 `studio/` 页面。根路径就是长卷首页，不跳 `studio/`。
+- 未推 Pages，未合 `main`，未改 PR #3。
+- 出事回退到 `1e1ac92d6404`，不对齐现行 `main`。
+- 未改 `data/works.json`（sha8 仍为 `b81701b2`，Taste + 9 空槽）。未写入《述忆》。未改现行 `main` 上的 `/a2/`。
+
+### Applied Psychology / A2 removed
+
+从本分支移除或不再引用：
+
+- 删除 `data/applied-psychology.json`
+- 首页去掉应用心理学作品卡、`#chapter-psych`、索引中的作业二行，以及所有 `w=psych` 进入路径
+- `portal.js` 去掉 psych 目录与挂靠文案分支
+- 内页去掉 `#showreel-affil` / 挂靠样式
+
+首页长卷只剩班作品视频这一件作品（十槽预告保留）。未另做一套 IA，也未改成 Frame Index 大海报 + 索引。
+
+### Conclusion
+
+实现自测通过（本地 7100）。请调度再派质核 / 体验按验收表（并按补订：首页只剩班作品视频）复审。

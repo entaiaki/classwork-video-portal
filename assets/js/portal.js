@@ -2,9 +2,9 @@
   "use strict";
 
   /* Work interior — R9 four themes on the R8 narrative.
-     The homepage is separate. This file runs on work.html / work-cn.html.
-     ?w=class loads the ten group slots. ?w=psych loads the affiliated entry
-     and does not invent empty groups. Empty never opens the player.
+     The homepage is the long-scroll home. This file runs on work.html / work-cn.html.
+     ?w=class loads the ten group slots. Unknown work ids fail closed.
+     Empty never opens the player.
      Theme, filter, contrast, and work id live in the query. */
 
   var FLIP_MS = 480;
@@ -43,7 +43,6 @@
       note: "说明",
       groups: "组别",
       sample: "试映",
-      affiliated: "挂靠",
       filterEmpty: "此筛选下没有条目"
     },
     en: {
@@ -73,15 +72,13 @@
       note: "Note",
       groups: "Groups",
       sample: "Sample",
-      affiliated: "Affiliated",
       filterEmpty: "Nothing in this filter"
     }
   };
   var t = I18N[isZh ? "zh" : "en"];
 
   var WORKS = {
-    class: { file: "data/works.json", pad: true },
-    psych: { file: "data/applied-psychology.json", pad: false }
+    class: { file: "data/works.json", pad: true }
   };
 
   var allGroups = [];
@@ -154,7 +151,8 @@
   }
 
   function slotDigits(n) {
-    return ("0" + String(n || "")).slice(-2);
+    var s = String(n == null || n === "" ? "" : n);
+    return ("0" + s).slice(-2);
   }
 
   function statusLabel(group) {
@@ -273,9 +271,7 @@
     if (courseEl) courseEl.setAttribute("title", course);
     setText("hero-eyebrow", course || t.eyebrow);
     document.title = (course || t.works) + (isZh ? " · 课作门户" : " · Classwork");
-    setText("scroll-hint-text", workId === "psych"
-      ? (isZh ? "向下滚动，查看挂靠条目" : "Scroll to the affiliated entry")
-      : t.scrollHint);
+    setText("scroll-hint-text", t.scrollHint);
     setText("title-echo", t.works);
     setText("note-toggle-label", t.note);
     var unit = pick(meta, "unit_zh", "unit_en") || t.groups;
@@ -284,12 +280,6 @@
     var tileEn = document.querySelector(".tile-d .tile-en");
     if (tileZh) tileZh.textContent = meta.unit_zh || (isZh ? "组别" : tileZh.textContent);
     if (tileEn) tileEn.textContent = meta.unit_en || "Groups";
-    if (workId === "psych") {
-      var entryZh = document.querySelector(".tile-c .tile-zh");
-      var entryEn = document.querySelector(".tile-c .tile-en");
-      if (entryZh) entryZh.textContent = "条目";
-      if (entryEn) entryEn.textContent = "Entry";
-    }
     setText("reel-label", t.reel);
     setText("bar-cta", t.viewWorks);
     setText("hero-cta", t.viewWorks);
@@ -354,7 +344,6 @@
     nameStroke.setAttribute("aria-hidden", "true");
     name.appendChild(nameStroke);
     metaCol.appendChild(slot);
-    if (group.affiliated) metaCol.appendChild(el("p", "section-affil", t.affiliated));
     metaCol.appendChild(name);
 
     var title = pick(group, "title_zh", "title_en");
@@ -468,7 +457,6 @@
         btn.appendChild(el("span", "reel-fallback", padSlot(g.slot)));
       }
       var reelLabel = padSlot(g.slot) + "  " + pick(g, "name_zh", "name_en");
-      if (g.affiliated) reelLabel = t.affiliated + "  " + reelLabel;
       btn.appendChild(el("span", "reel-meta", reelLabel));
       btn.addEventListener("click", function () {
         setFeatured(g.id, { scroll: true });
@@ -490,13 +478,11 @@
 
   function renderShowreel() {
     var group = groupById(featuredId);
-    var affil = document.getElementById("showreel-affil");
     if (!group) {
       setText("showreel-kicker", "");
       setText("showreel-title", t.filterEmpty);
       setText("showreel-sub", "");
       setText("showreel-status", "");
-      if (affil) affil.hidden = true;
       setText("showreel-reserve", "");
       var playGone = document.getElementById("showreel-play");
       var ctaGone = document.getElementById("showreel-cta");
@@ -513,10 +499,6 @@
     setText("showreel-title", title);
     setText("showreel-sub", pick(group, "name_zh", "name_en"));
     setText("showreel-status", statusLabel(group));
-    if (affil) {
-      affil.hidden = !group.affiliated;
-      affil.textContent = t.affiliated;
-    }
     setText("showreel-reserve", t.websiteReserve);
     var img = document.getElementById("showreel-img");
     if (img) {
@@ -648,6 +630,7 @@
     updatePagers();
     var visCount = visibleGroups().length;
     setText("counter-total", visCount < 1 ? "00" : slotDigits(visCount));
+    if (visCount < 1) setCounter(0);
     revealInView();
   }
 
@@ -882,7 +865,7 @@
         if (railOn) items[j].setAttribute("aria-current", "true");
         else items[j].removeAttribute("aria-current");
       }
-      setCounter(activeIdx >= 0 ? activeIdx + 1 : 1);
+      setCounter(activeIdx >= 0 ? activeIdx + 1 : (seen < 1 ? 0 : 1));
       moveRailCursor(activeIdx);
 
       if (!sheetCss && !prefersReducedMotion()) {

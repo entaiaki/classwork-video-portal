@@ -4,12 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0e3436" />
-  <meta name="description" content="Classwork portal. Class group videos and Applied Psychology sit together. Assignment Two is affiliated under Applied Psychology." />
+  <meta name="description" content="Classwork portal. Class group videos along one scroll: ten groups, the Taste sample can play, the rest are waiting." />
   <title>Classwork</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
 </head>
 <body>
@@ -41,18 +39,18 @@
           <div class="hero-copy">
             <p class="kicker"><span>01</span> Classwork</p>
             <h1 id="hero-title" class="display">Works<br>along one<br>scroll</h1>
-            <p class="lede">The works that can be browsed publicly sit on one path. Scroll to see them together. Open a work for its groups or affiliated entries.</p>
+            <p class="lede">Class group videos sit on one scroll. Scroll to see the ten groups. Open the work for the reel, the groups, and the four themes — Paper, Geometry, Stage, Editorial.</p>
             <div class="actions">
               <a class="btn btn-solid" href="#works">Browse works</a>
               <a class="btn btn-ghost" data-work="class" href="work.html?w=class">Class group videos</a>
             </div>
-            <p class="hint"><span aria-hidden="true"></span>Scroll — works together</p>
+            <p class="hint"><span aria-hidden="true"></span>Scroll — ten groups</p>
           </div>
           <figure class="plate-art">
-            <img src="assets/img/studio-mark.svg" alt="" />
+            <img src="assets/img/portal-mark.svg" alt="" />
             <figcaption>
               <span>Classwork</span>
-              <span>Two works</span>
+              <span>Class group videos</span>
             </figcaption>
           </figure>
         </div>
@@ -61,8 +59,8 @@
       <section class="showcase" id="works" aria-labelledby="works-title">
         <div class="wrap">
           <div class="showcase-head">
-            <p class="kicker"><span>02</span> Together</p>
-            <h2 id="works-title" class="display">Two works</h2>
+            <p class="kicker"><span>02</span> Work</p>
+            <h2 id="works-title" class="display">Class group videos</h2>
           </div>
           <div class="plates">
             <a class="plate" data-work="class" href="work.html?w=class">
@@ -70,17 +68,6 @@
               <h3>Class group videos</h3>
               <p class="plate-en">班作品视频</p>
               <p class="plate-note">Ten groups. The Taste sample can play. Groups 2 through 10 are waiting.</p>
-              <span class="plate-go">Enter this work</span>
-            </a>
-            <a class="plate" data-work="psych" href="work.html?w=psych">
-              <span class="plate-no">02</span>
-              <h3>Applied Psychology</h3>
-              <p class="plate-en">应用心理学</p>
-              <div class="nest">
-                <p class="nest-kicker">Affiliated · Assignment Two</p>
-                <p class="nest-name">文明航程个人作业</p>
-                <p class="nest-note">AI-assisted writing. In progress, with no public film.</p>
-              </div>
               <span class="plate-go">Enter this work</span>
             </a>
           </div>
@@ -92,7 +79,7 @@
       <header class="sheet-intro wrap">
         <p class="kicker ink"><span>03</span> Interior</p>
         <h2 class="display">After you enter</h2>
-        <p>Each work interior uses the same browser: a reel, the entries, All / Playable / Pending, and the four themes — Paper, Geometry, Stage, Editorial.</p>
+        <p>The class group interior uses the same browser: a reel, the groups, All / Playable / Pending, and the four themes — Paper, Geometry, Stage, Editorial.</p>
       </header>
 
       <section class="chapter" id="chapter-class" aria-labelledby="class-title">
@@ -124,31 +111,6 @@
         </div>
       </section>
 
-      <section class="chapter" id="chapter-psych" aria-labelledby="psych-title">
-        <div class="wrap">
-          <p class="kicker ink"><span>02</span> Affiliated</p>
-          <div class="chapter-top">
-            <h2 id="psych-title" class="display">Applied Psychology</h2>
-            <p class="chapter-en">应用心理学</p>
-          </div>
-          <div class="chapter-grid">
-            <div class="chapter-copy">
-              <p>This is a top-level work. Assignment Two does not get its own homepage card. It is affiliated here: 文明航程个人作业, AI-assisted writing. There is no public film, and the interior shows it as in progress.</p>
-              <p class="stats"><span>1 affiliated</span><span>In progress</span></p>
-              <a class="text-go" data-work="psych" href="work.html?w=psych">Enter Applied Psychology</a>
-            </div>
-            <aside class="slip">
-              <p class="slip-kicker">Affiliated · not its own homepage card</p>
-              <h3>Assignment Two</h3>
-              <p class="slip-name">文明航程个人作业</p>
-              <p class="slip-kind">AI-assisted writing</p>
-              <p class="slip-status">In progress · no public film</p>
-              <a class="text-go" data-work="psych" href="work.html?w=psych">Open inside Applied Psychology</a>
-            </aside>
-          </div>
-        </div>
-      </section>
-
       <section class="ledger" id="ledger" aria-labelledby="ledger-title">
         <div class="wrap">
           <p class="kicker ink"><span>04</span> Index</p>
@@ -165,10 +127,6 @@
             <div class="row">
               <dt>Sample</dt>
               <dd>The short film in class group 1 is a portal-made placeholder for trying playback, not a student film.</dd>
-            </div>
-            <div class="row">
-              <dt>Assignment Two</dt>
-              <dd>Affiliated under Applied Psychology. No film, and no assignment documents are posted here.</dd>
             </div>
           </dl>
         </div>
