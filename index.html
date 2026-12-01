@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1927cc">
+  <meta name="theme-color" content="#27242b">
   <meta name="description" content="Maya 课堂作品集。观看项目陈述、游戏演示和互动体验的现场选段。">
   <title>Maya 作品放映室 · Frame Index</title>
   <script>
@@ -16,12 +16,15 @@
 </head>
 <body id="top">
   <a class="skip" href="#works" data-en="Skip to projects">跳到作品</a>
-  <header class="blue">
+  <div class="reading-progress" aria-hidden="true"><i id="reading-progress"></i></div>
+  <div class="navbar" id="navbar">
     <nav class="nav shell" aria-label="Main">
       <a class="wordmark" href="#top" aria-label="Frame Index"><i aria-hidden="true"></i>FRAME<span>INDEX</span></a>
       <a class="nav-works" href="#works" data-en="Projects">作品目录</a>
       <button id="lang" type="button" aria-label="Switch to English">EN</button>
     </nav>
+  </div>
+  <header class="prologue" id="prologue">
     <div class="hero shell">
       <div class="hero-copy">
         <p class="kicker"><i class="bracket" aria-hidden="true"></i> MAYA / CLASSWORK FILMS</p>
@@ -34,7 +37,7 @@
           <div class="slide-photo"><img id="hero-image" src="media/works/shuyi/cover.jpg" alt="" fetchpriority="high"></div>
           <div class="slide-caption"><span><small data-en="Featured project">当前放映</small><b id="hero-name">述忆</b></span><i class="play-symbol" aria-hidden="true"></i></div>
         </a>
-        <div id="selector" class="selector" aria-label="Featured projects"></div>
+        <div id="selector" class="selector" role="group" aria-label="Featured projects"></div>
       </div>
     </div>
   </header>

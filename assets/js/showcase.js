@@ -6,14 +6,28 @@
   const tr = (zh, en) => lang === "zh" ? zh : en;
   const number = value => String(value).padStart(2, "0");
   const duration = s => Math.floor(s / 60) + ":" + number(s % 60);
-  let projects = [], featured = 0, observer;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let projects = [], featured = 0, observer, currentRow, frame = 0;
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
   }
-  function select(i) {
+  function select(i, animate = false) {
+    const image = $("hero-image");
+    const host = image.parentElement;
+    host.querySelector(".outgoing")?.remove();
+    if (animate && i !== featured && !reducedMotion.matches && image.complete && image.naturalWidth) {
+      const old = image.cloneNode(false);
+      old.removeAttribute("id"); old.className = "outgoing";
+      host.append(old);
+      const fade = () => {
+        if (!old.isConnected) return;
+        old.animate([{opacity:1},{opacity:0}],{duration:260,easing:"ease-out",fill:"forwards"}).finished.then(() => old.remove(),() => old.remove());
+      };
+      queueMicrotask(() => image.decode().then(fade,() => old.remove()));
+    }
     featured = i;
     const project = projects[i];
     $("hero-image").src = FrameCollection.url(project.cover);
@@ -28,6 +42,32 @@
       else link.removeAttribute("aria-current");
     }
   }
+  function syncScroll() {
+    frame = 0;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const progress = range > 0 ? Math.max(0, Math.min(1,scrollY / range)) : 0;
+    $("reading-progress").style.transform = "scaleX(" + progress + ")";
+    $("navbar").classList.toggle("on-paper", $("prologue").getBoundingClientRect().bottom <= $("navbar").offsetHeight);
+    const cards = [...$("projects").children];
+    if (!cards.length) return;
+    const readingLine = Math.min(innerHeight * .36, 270);
+    const active = progress >= .995 ? cards.at(-1) : cards.findLast(card => card.getBoundingClientRect().top <= readingLine) || cards[0];
+    if (currentRow !== active) { mark(active.id); currentRow = active; }
+  }
+  function onScroll() {
+    if (!frame) frame = requestAnimationFrame(syncScroll);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
+  $("selector").addEventListener("keydown", e => {
+    if (!projects.length || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    let index = featured;
+    if (e.key === "Home") index = 0;
+    else if (e.key === "End") index = projects.length - 1;
+    else index = (featured + (e.key === "ArrowRight" ? 1 : -1) + projects.length) % projects.length;
+    select(index,true); $("selector").children[index].focus({preventScroll:true});
+  });
   function projectBlock(project) {
     const title = project.title[lang];
     const link = FrameCollection.detail(project.id,lang);
@@ -67,7 +107,10 @@
       const button = el("button"); button.type = "button";
       button.setAttribute("aria-label",tr("预览","Preview") + " " + p.title[lang]);
       button.title = p.title[lang];
-      button.addEventListener("click", () => select(i));
+      const image = el("img"); image.src = FrameCollection.url(p.cover); image.alt = "";
+      if (p.id === "shuyi") image.style.objectPosition = "50% 27%";
+      button.append(image);
+      button.addEventListener("click", () => select(i,true));
       return button;
     }));
     $("directory").replaceChildren(...projects.map((p,i) => {
@@ -79,11 +122,15 @@
     select(featured);
     observer?.disconnect();
     observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting);
-      if (visible.length) mark(visible[0].target.id);
-    },{rootMargin:"-12% 0px -52% 0px"});
-    [...$("projects").children].forEach(node => observer.observe(node));
-    mark(projects[0].id);
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("entered");
+        observer.unobserve(target);
+      }
+    },{threshold:.08});
+    for (const card of $("projects").children) observer.observe(card);
+    currentRow = null;
+    syncScroll();
   }
   $("lang").addEventListener("click", () => {
     lang = lang === "zh" ? "en" : "zh";
