@@ -602,7 +602,7 @@
     }
     var langs = document.querySelectorAll("[data-lang-target]");
     for (var k = 0; k < langs.length; k++) {
-      var page = langs[k].getAttribute("data-lang-target") === "en" ? "index.html" : "index-cn.html";
+      var page = langs[k].getAttribute("data-lang-target") === "en" ? "themes-en.html" : "index-cn.html";
       langs[k].setAttribute("href", page + "?" + q);
     }
     var filters = document.querySelectorAll("#index-filter button");
@@ -965,7 +965,7 @@
     setText("player-kicker", "#" + slotDigits(group.slot));
     if (subEl) {
       var subBits = [pick(group, "name_zh", "name_en")];
-      if (group.id === "g01" || /taste|试料/i.test(pick(group, "name_zh", "name_en") + pick(group, "title_zh", "title_en"))) {
+      if (/taste|试料/i.test(pick(group, "name_zh", "name_en") + pick(group, "title_zh", "title_en"))) {
         subBits.push(t.tasteNote);
       }
       subEl.textContent = subBits.join(isZh ? "，" : ", ");

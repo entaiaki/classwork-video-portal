@@ -1,15 +1,14 @@
 # Classwork Video Portal · 班作品视频门户
 
-## 放映簿 · Frame Index demo
+## 放映簿 · Frame Index
 
-![放映簿桌面预览](docs/frame-index-preview.webp)
+[打开作品集](https://entaiaki.github.io/classwork-video-portal/) · [English](https://entaiaki.github.io/classwork-video-portal/studio/?lang=en)
 
-在此分支运行 `npm run dev`，打开 [中文预览](http://127.0.0.1:7100/studio/) 或 [English preview](http://127.0.0.1:7100/studio/?lang=en)。预览使用同一份 `data/works.json` 和原样片，支持状态筛选、键盘播放和中英切换。旧主题仍可从 `index-cn.html?v=paper` 进入。
+![《述忆》放映页](docs/frame-index-preview.webp)
 
-**Ticket**: CW-PORTAL-VIDEO-20261109-01  
-**Phase**: video-only (website links reserved, not clickable)  
-**Primary demo page**: `index-cn.html`  
-**Current shell (R9 preview)**: four themes on the R8 scroll narrative — 纸面 / 几何 / 舞台 / 编辑. Motion (`--sheet` / `--lock`, reveal, pointer, cover-to-player) is kept and reinterpreted per theme. This branch is a comparison draft. **Do not merge it to `main`.** GitHub Pages publishes from `main/`, so a merge would go live before a theme is chosen.
+首期展示《述忆》课堂实录选辑，收录文化内核、从价值到产品、三段产品展示、商业价值和结语。每段 30 秒，合计 3 分 30 秒。点击播放后可从菜单跳到任一选段。展示清单来自 `data/works.json`，另外九个展位待提交。
+
+本机运行 `npm run dev` 后打开 `http://127.0.0.1:7100/`。公共首页和 `studio/` 均进入放映簿，原四套主题仍可从 `index-cn.html?v=paper` 和 `themes-en.html?v=paper` 查看。独立作业预览在 `a2/`。
 
 ### Theme previews
 
@@ -50,8 +49,8 @@ python -m http.server 8765
 
 Then open:
 
-- Chinese: http://127.0.0.1:8765/index-cn.html
-- English: http://127.0.0.1:8765/index.html
+- Chinese: http://127.0.0.1:8765/studio/
+- English: http://127.0.0.1:8765/studio/?lang=en
 
 ### file:// notes
 
@@ -83,17 +82,7 @@ Or point to a hosted URL:
 "status": "ready"
 ```
 
-Do **not** put a `.md` path into `video.src`. The Taste card uses a portal-generated placeholder mp4; it references the kuaizengji/taste methodology in copy only.
-
-## Taste sample
-
-- Card: slot 1 / `g01` — 「Taste 试料组」
-- File: `media/samples/sample-demo.mp4` (≤5s, silent, generated with ffmpeg)
-- Copy states it is a portal-generated placeholder referencing kuaizengji/taste methodology
-
-## HOOTL
-
-Public GitHub Pages, making the repo public, posting to class chat, or merging into a user main branch requires **user approval** and a separate dispatcher envelope. This folder is a box working copy only.
+For chapter navigation in Frame Index, add `video.duration_seconds` and a time-ordered `video.chapters` list. Each item contains `start` in seconds plus `zh` and `en` labels. The original Taste test file remains under `media/samples/`.
 
 ## Self-check
 

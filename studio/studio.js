@@ -15,8 +15,10 @@
   const ready = group => group.status === "ready" && !!group.video?.src;
   const pending = group => !group.status || group.status === "empty";
   const sample = group => group.video?.src === "media/samples/sample-demo.mp4";
-  const asset = path => new URL(path, new URL("../", document.baseURI)).href;
+  const asset = path => window.framePreview?.assets?.[path] || new URL(path, new URL("../", document.baseURI)).href;
   const mediaSource = group => (sample(group) && window.framePreview?.video) || asset(group.video.src);
+  const clock = seconds => Math.floor(seconds / 60) + ":" + number(Math.floor(seconds % 60));
+  let chapters = [];
   const unavailable = () => tr("视频暂时无法播放。请稍后再试。", "This video is unavailable. Please try again later.");
   const status = group => ready(group) ? tr("可播放", "Playable") : pending(group) ? tr("待提交", "Pending") : tr("不可播放", "Unavailable");
   const show = (element, display) => { element.hidden = !display; };
@@ -38,18 +40,27 @@
     show($("feature"), !!featured);
     if (!featured) return;
     const isSample = sample(featured);
+    const portrait = featured.cover_layout === "portrait";
     const customCover = !!featured.cover && !featured.cover.endsWith("/placeholder-cover.svg");
     $("poster-id").textContent = slotLabel(featured) + "  /  " + tr("试映", "SCREENING");
     $("feature-no").textContent = slotLabel(featured);
     $("feature-name").textContent = name(featured);
     $("feature-description").textContent = isSample
       ? tr("这段无声短片用来测试放映效果，由作品门户提供。", "A silent test film made for the portal’s first screening.")
-      : title(featured);
-    $("feature-format").textContent = isSample ? tr("00:03  /  无声  /  MP4", "00:03  /  SILENT  /  MP4") : "";
+      : featured["description_" + lang] || title(featured);
+    const video = featured.video;
+    const details = [];
+    if (video.duration_seconds) details.push(clock(video.duration_seconds));
+    if (video.chapters?.length) details.push(tr(video.chapters.length + " 个选段", video.chapters.length + " excerpts"));
+    if (details.length) details.push("MP4");
+    $("feature-format").textContent = isSample ? tr("00:03  /  无声  /  MP4", "00:03  /  SILENT  /  MP4") : details.join("  /  ");
     $("poster-play").setAttribute("aria-label", tr("播放", "Play") + " " + name(featured));
     show($("feature-cover"), customCover);
-    show($("film"), !customCover);
-    show($("poster-word"), isSample && !customCover);
+    show($("film"), !customCover || portrait);
+    $("poster-word").firstChild.nodeValue = featured.poster_label || "Taste";
+    show($("poster-word"), !!featured.poster_label || (isSample && !customCover));
+    $("poster").classList.toggle("portrait", customCover && portrait);
+    $("poster").classList.toggle("has-photo", customCover);
     if (customCover) $("feature-cover").src = asset(featured.cover);
   }
   function play(group, clicked) {
@@ -57,6 +68,10 @@
     trigger = clicked;
     $("player-title").textContent = name(group);
     $("video-error").hidden = true;
+    chapters = group.video.chapters || [];
+    const select = $("chapter");
+    select.replaceChildren(...chapters.map((part, i) => new Option(clock(part.start) + "　" + part[lang], String(i))));
+    show($("chapter-picker"), chapters.length > 0);
     $("video").src = mediaSource(group);
     $("player").showModal();
     $("close").focus();
@@ -113,6 +128,16 @@
     $("feature-cover").hidden = true;
     $("film").hidden = false;
   });
+  $("chapter").addEventListener("change", () => {
+    const part = chapters[Number($("chapter").value)];
+    if (part) $("video").currentTime = part.start;
+  });
+  $("video").addEventListener("timeupdate", () => {
+    if (!chapters.length) return;
+    let index = 0;
+    while (index + 1 < chapters.length && chapters[index + 1].start <= $("video").currentTime) index++;
+    $("chapter").selectedIndex = index;
+  });
   $("video").addEventListener("error", () => {
     if (!$("player").open) return;
     $("video-error").textContent = unavailable();
@@ -121,6 +146,7 @@
   $("close").addEventListener("click", () => $("player").close());
   $("player").addEventListener("click", e => { if (e.target === $("player")) $("player").close(); });
   $("player").addEventListener("close", () => {
+    chapters = [];
     $("video").pause(); $("video").removeAttribute("src"); $("video").load();
     trigger?.focus({ preventScroll: true });
   });

@@ -6,24 +6,66 @@
     "term_en": "Term placeholder",
     "instructor_zh": "任课教师占位",
     "instructor_en": "Instructor placeholder",
-    "note_zh": "本门户本阶段展示各组视频作品；网页入口后续开放。Taste 试料卡视频为门户自备占位，方法论参考自 kuaizengji/taste。",
-    "note_en": "This portal shows group videos in this phase; website links come later. The Taste sample video is a portal-generated placeholder referencing the kuaizengji/taste methodology."
+    "note_zh": "本期选映《述忆》，七个原声选段来自同一场课堂陈述。",
+    "note_en": "This screening features seven excerpts with original audio from the ShuYi class presentation."
   },
   "groups": [
     {
       "id": "g01",
       "slot": 1,
-      "name_zh": "Taste 试料组",
-      "name_en": "Taste sample group",
-      "title_zh": "试通样例视频（Taste 试料 · 门户自备占位）",
-      "title_en": "Sample demo video (Taste sample · portal placeholder)",
-      "cover": "assets/img/placeholder-cover.svg",
+      "name_zh": "述忆",
+      "name_en": "ShuYi",
+      "title_zh": "课堂实录 · 原声选辑",
+      "title_en": "Class presentation · Selected excerpts",
+      "cover": "media/works/shuyi/cover.jpg",
       "video": {
         "kind": "file",
-        "src": "media/samples/sample-demo.mp4"
+        "src": "media/works/shuyi/shuyi-screening.mp4",
+        "duration_seconds": 210,
+        "chapters": [
+          {
+            "start": 0,
+            "zh": "文化内核",
+            "en": "Cultural premise"
+          },
+          {
+            "start": 30,
+            "zh": "从价值到产品",
+            "en": "From values to product"
+          },
+          {
+            "start": 60,
+            "zh": "产品展示（一）",
+            "en": "Product demo I"
+          },
+          {
+            "start": 90,
+            "zh": "产品展示（二）",
+            "en": "Product demo II"
+          },
+          {
+            "start": 120,
+            "zh": "产品展示（三）",
+            "en": "Product demo III"
+          },
+          {
+            "start": 150,
+            "zh": "商业价值",
+            "en": "Business case"
+          },
+          {
+            "start": 180,
+            "zh": "结语",
+            "en": "Closing remarks"
+          }
+        ]
       },
       "website_url": null,
-      "status": "ready"
+      "status": "ready",
+      "description_zh": "从「想一想家中最年长的人」讲起，沿着七段课堂陈述，看片中的想法如何走向产品展示与商业讨论。",
+      "description_en": "Think of the oldest person in your family. Seven excerpts follow that opening question through the product demonstration and business discussion.",
+      "poster_label": "ShuYi",
+      "cover_layout": "portrait"
     },
     {
       "id": "g02",

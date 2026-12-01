@@ -75,6 +75,7 @@
   <dialog id="player" aria-labelledby="player-title">
     <div class="player-head"><h2 id="player-title"></h2><button type="button" id="close" aria-label="关闭播放器">×</button></div>
     <video id="video" controls playsinline preload="metadata"></video>
+    <label id="chapter-picker" hidden><span data-en="Jump to excerpt">跳到选段</span><select id="chapter"></select></label>
     <p id="video-error" role="status" hidden></p>
   </dialog>
 </body>

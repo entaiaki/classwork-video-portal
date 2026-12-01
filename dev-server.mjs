@@ -1,7 +1,8 @@
 // 预览用静态服务器（无依赖，Node 18+）。站点本身不需要构建。
 // 支持: npm run dev -- --port 7100 --host 127.0.0.1 （或 PORT / HOST 环境变量）
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,12 +48,36 @@ createServer(async (req, res) => {
       return;
     }
     if (url.endsWith("/")) path = join(path, "index.html");
-    const body = await readFile(path);
-    res.writeHead(200, {
+    const info = await stat(path);
+    if (!info.isFile()) {
+      res.writeHead(404).end();
+      return;
+    }
+    const headers = {
       "content-type": MIME[extname(path).toLowerCase()] || "application/octet-stream",
       "cache-control": "no-store",
-    });
-    res.end(body);
+      "accept-ranges": "bytes",
+    };
+    let start = 0, end = info.size - 1, status = 200;
+    if (req.headers.range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      if (match && (match[1] || match[2])) {
+        start = match[1] ? Number(match[1]) : Math.max(0, info.size - Number(match[2]));
+        if (match[1] && match[2]) end = Math.min(end, Number(match[2]));
+      }
+      if (!match || (!match[1] && !match[2]) || start > end || !Number.isSafeInteger(start)) {
+        res.writeHead(416, { "content-range": "bytes */" + info.size }).end();
+        return;
+      }
+      headers["content-range"] = `bytes ${start}-${end}/${info.size}`;
+      status = 206;
+    }
+    headers["content-length"] = end - start + 1;
+    res.writeHead(status, headers);
+    if (req.method === "HEAD" || !info.size) { res.end(); return; }
+    const stream = createReadStream(path, { start, end });
+    res.on("close", () => stream.destroy());
+    stream.on("error", () => res.destroy()).pipe(res);
   } catch {
     res.writeHead(404).end("Not found");
   }
