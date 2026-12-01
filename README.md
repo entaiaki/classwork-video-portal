@@ -1,5 +1,9 @@
 # Classwork Video Portal · 班作品视频门户
 
+## 放映簿 · Frame Index demo
+
+在此分支运行 `npm run dev`，打开 [中文预览](http://127.0.0.1:7100/studio/) 或 [English preview](http://127.0.0.1:7100/studio/?lang=en)。预览使用同一份 `data/works.json` 和原样片，支持状态筛选、键盘播放和中英切换。旧主题仍可从 `index-cn.html?v=paper` 进入。
+
 **Ticket**: CW-PORTAL-VIDEO-20261109-01  
 **Phase**: video-only (website links reserved, not clickable)  
 **Primary demo page**: `index-cn.html`  

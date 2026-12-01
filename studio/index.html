@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>放映簿 · 班级作品集</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="film.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#index" data-en="Skip to works">跳到作品索引</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#top" aria-label="Frame Index">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>FRAME<span class="brand-light">INDEX</span></span>
+      </a>
+      <nav>
+        <a class="nav-index" href="#index" data-en="Works index">作品索引</a>
+        <button id="language" type="button" aria-label="Switch to English">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span class="registration" aria-hidden="true"></span> CLASSWORK VIDEO PORTAL</p>
+        <h1 id="title" data-en="Classwork films">班级作品集</h1>
+      </div>
+      <dl id="stats" class="stats" hidden>
+        <div><dt data-en="Available">可播放</dt><dd id="available-count"></dd></div>
+        <div><dt data-en="Pending">待提交</dt><dd id="pending-count"></dd></div>
+      </dl>
+    </section>
+
+    <section id="feature" aria-labelledby="feature-name" hidden>
+      <div class="poster" id="poster">
+        <canvas id="film" aria-hidden="true"></canvas>
+        <img id="feature-cover" alt="" hidden>
+        <div class="poster-head" aria-hidden="true"><span id="poster-id"></span><span class="poster-bars"></span></div>
+        <span id="poster-word" aria-hidden="true" hidden>Taste<span>.</span></span>
+        <button id="poster-play" class="poster-play" type="button"><i class="triangle" aria-hidden="true"></i></button>
+      </div>
+      <div class="feature-body">
+        <div class="feature-label"><span class="accent-line"></span><span data-en="In focus">本期试映</span><span class="mono index-no" id="feature-no"></span></div>
+        <div class="feature-copy">
+          <h2 id="feature-name"></h2>
+          <p id="feature-description"></p>
+        </div>
+        <div class="feature-controls">
+          <p class="format" id="feature-format"></p>
+          <button class="primary" id="feature-play" type="button"><i class="triangle" aria-hidden="true"></i><span data-en="Play film">播放影片</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="index" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title"><span data-en="Works index">作品索引</span><sup id="group-count"></sup></h2>
+        <div class="filters" role="group" aria-labelledby="index-title">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All">全部</button>
+          <button type="button" data-filter="playable" aria-pressed="false" data-en="Playable">可播放</button>
+          <button type="button" data-filter="pending" aria-pressed="false" data-en="Pending">待提交</button>
+        </div>
+      </div>
+      <p id="feedback" role="status"></p>
+      <ul class="works" id="works"></ul>
+      <noscript>请启用 JavaScript 查看作品及播放视频。 Enable JavaScript to browse the films.</noscript>
+    </section>
+    <footer><span class="footer-name">Frame Index</span><span data-en="Classwork video collection">班级影像作品集</span><a href="#top" data-en="Back to top">返回顶部</a></footer>
+  </main>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-head"><h2 id="player-title"></h2><button type="button" id="close" aria-label="关闭播放器">×</button></div>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <p id="video-error" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

@@ -34,8 +34,14 @@ const MIME = {
 
 createServer(async (req, res) => {
   try {
-    const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    let path = normalize(join(root, url === "/" ? "/index-cn.html" : url));
+    const request = new URL(req.url, "http://x");
+    if (request.pathname === "/") {
+      const entry = request.searchParams.has("v") ? "index-cn.html" : "studio/index.html";
+      res.writeHead(302, { location: "/" + entry + request.search }).end();
+      return;
+    }
+    const url = decodeURIComponent(request.pathname);
+    let path = normalize(join(root, url));
     if (!path.startsWith(root)) {
       res.writeHead(403).end("Forbidden");
       return;
@@ -51,5 +57,5 @@ createServer(async (req, res) => {
     res.writeHead(404).end("Not found");
   }
 }).listen(port, host, () => {
-  console.log(`portal-video preview → http://${host}:${port}/index-cn.html`);
+  console.log(`portal-video preview → http://${host}:${port}/studio/`);
 });
