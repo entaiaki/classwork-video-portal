@@ -1,0 +1,628 @@
+{
+  "japan": [
+    {
+      "image": "old_drill_press_nor_gl_4k",
+      "sha256": "f786745b0baeae6a826fe5d7f7b31422af7786741930892558f62aad7f8d3f58",
+      "asset": "old_drill_press",
+      "url": "https://polyhaven.com/a/old_drill_press",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/old_drill_press/old_drill_press_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "old_drill_press_diff_4k",
+      "sha256": "11cf25841dd9304dac6bfca0d12cbec12e031db183a88369f599d8818157c115",
+      "asset": "old_drill_press",
+      "url": "https://polyhaven.com/a/old_drill_press",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/old_drill_press/old_drill_press_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "old_drill_press_arm_4k",
+      "sha256": "7148bde766e1ef5ad2908e9c23f78c67401fcd8b4fe6acbd81dd8843afb60407",
+      "asset": "old_drill_press",
+      "url": "https://polyhaven.com/a/old_drill_press",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/old_drill_press/old_drill_press_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_hand_drill_nor_gl_4k",
+      "sha256": "f027d5ea46e97fe6412aa95b0d55e9122c00da8156df4c8026530833b008d873",
+      "asset": "vintage_hand_drill",
+      "url": "https://polyhaven.com/a/vintage_hand_drill",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_hand_drill/vintage_hand_drill_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_hand_drill_diff_4k",
+      "sha256": "75e6fc2625d1399a3205f4a67b81d501dec13ba74d8a29f5688c456fbe2f988f",
+      "asset": "vintage_hand_drill",
+      "url": "https://polyhaven.com/a/vintage_hand_drill",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_hand_drill/vintage_hand_drill_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_hand_drill_arm_4k",
+      "sha256": "b50af33b151f1b9bb4b2b56b67f834ae9c4dfd0a3132f893858c0e28eeacba1b",
+      "asset": "vintage_hand_drill",
+      "url": "https://polyhaven.com/a/vintage_hand_drill",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_hand_drill/vintage_hand_drill_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "bench_vice_01_nor_gl_4k",
+      "sha256": "87845f9cf80de7e36e73a3533b4868f9cf877b725f9ca0aebe856a7d279150ed",
+      "asset": "bench_vice_01",
+      "url": "https://polyhaven.com/a/bench_vice_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/bench_vice_01/bench_vice_01_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "bench_vice_01_diff_4k",
+      "sha256": "42c9ff8c99b04bbc9691ca9a8de61671667fec6b2d07c429910f3be56277f837",
+      "asset": "bench_vice_01",
+      "url": "https://polyhaven.com/a/bench_vice_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/bench_vice_01/bench_vice_01_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "bench_vice_01_arm_4k",
+      "sha256": "d97d01cc5aa7489b0c7e892c31dc14701b952d32d07fa6ad79cd8a5834b0a729",
+      "asset": "bench_vice_01",
+      "url": "https://polyhaven.com/a/bench_vice_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/bench_vice_01/bench_vice_01_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "wooden_crate_01_nor_gl_4k",
+      "sha256": "b82edeae46f4a8a29b05ebe84b790da87464267fff656cbca03f62162a8d41ff",
+      "asset": "wooden_crate_01",
+      "url": "https://polyhaven.com/a/wooden_crate_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/wooden_crate_01/wooden_crate_01_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "wooden_crate_01_diff_4k",
+      "sha256": "1bc2150a731fd37660df301032bef92fc997543a57f9b4ec7287aed3911cfa1f",
+      "asset": "wooden_crate_01",
+      "url": "https://polyhaven.com/a/wooden_crate_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/wooden_crate_01/wooden_crate_01_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "wooden_crate_01_arm_4k",
+      "sha256": "a4db1439f5fb66e3f95c4ab010134a1e18708fd6b1929dcfbb6a62d92545aaae",
+      "asset": "wooden_crate_01",
+      "url": "https://polyhaven.com/a/wooden_crate_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/wooden_crate_01/wooden_crate_01_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_a_nor_gl_4k",
+      "sha256": "32d59de06ec1fd05678113265315f4f18279ff88fda83acbaae4fc4de7f443a9",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_a_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_a_diff_4k",
+      "sha256": "1c5c34df40085cf2628e5c7d9b568a4139401353d1e7fdc263b85232155365bf",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_a_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_a_arm_4k",
+      "sha256": "16015e164a85cd98b6b0c1cce152137771a307160cccd751d243d842b9437288",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_a_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_a_rough_4k",
+      "sha256": "df0e0c7cc46cff41a4c61c8ccecb0b6bf71243d75852c3a9b0e7b22df62592b0",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_a_rough_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_b_nor_gl_4k",
+      "sha256": "53e1294fcfa7c04e1a91046dd8ba7d1a1d81e436f6aff3c717f8f10a9deb54d1",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_b_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_b_diff_4k",
+      "sha256": "cff17f224ec65953a267cc12d0a0c64b69a262a96633dea864031068b3bbf53b",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_b_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "vintage_cabinet_01_b_rough_4k",
+      "sha256": "b8ab0b4e71a867502426369d783833adce552db651206e4b975ebb219d968818",
+      "asset": "vintage_cabinet_01",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/vintage_cabinet_01/vintage_cabinet_01_b_rough_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "hanging_industrial_lamp_emissive_4k",
+      "sha256": "dafa0fb7c4c34962253e9f2ec82df92f6bcd32023ef201c4aa6cab4a12982f3d",
+      "asset": "hanging_industrial_lamp",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/hanging_industrial_lamp/hanging_industrial_lamp_emissive_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "hanging_industrial_lamp_nor_gl_4k",
+      "sha256": "37467918362db00dc77a26a9797112af19e18996fb6e230e1ec895910b256db2",
+      "asset": "hanging_industrial_lamp",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/hanging_industrial_lamp/hanging_industrial_lamp_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "hanging_industrial_lamp_diff_4k",
+      "sha256": "1b76a6ab7c84aa6f20bfbe9ee539331f7d3d76edc8db2f05109acda367e5bdfc",
+      "asset": "hanging_industrial_lamp",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/hanging_industrial_lamp/hanging_industrial_lamp_diff_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "hanging_industrial_lamp_arm_4k",
+      "sha256": "e9de03d15e1bade5adddac4b46efd53cac4b883d91d064eb1932d2bc6549bc6a",
+      "asset": "hanging_industrial_lamp",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/hanging_industrial_lamp/hanging_industrial_lamp_arm_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "hanging_industrial_lamp_glass_nor_gl_4k",
+      "sha256": "a11c4f61fa2e11acdc2d225105c81a18034881afd5b058a3503e09f8e85fbb67",
+      "asset": "hanging_industrial_lamp",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/hanging_industrial_lamp/hanging_industrial_lamp_glass_nor_gl_4k.jpg",
+      "use": "原作者 4K 摄影扫描贴图"
+    },
+    {
+      "image": "brown_leather_normal_4k",
+      "sha256": "d006853ae07c4a5e1edb2369bb35205f9a297cff785a5ff8117a5fe631668a12",
+      "asset": "brown_leather",
+      "url": "https://polyhaven.com/a/brown_leather",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brown_leather/brown_leather_nor_gl_4k.jpg",
+      "source_sha256": "d006853ae07c4a5e1edb2369bb35205f9a297cff785a5ff8117a5fe631668a12",
+      "use": "original author file"
+    },
+    {
+      "image": "brown_leather_color_4k",
+      "sha256": "0f126e18988acac12ec9489faa300507bf4d274dbde3c3447296d210b7561b4a",
+      "asset": "brown_leather",
+      "url": "https://polyhaven.com/a/brown_leather",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brown_leather/brown_leather_albedo_4k.jpg",
+      "source_sha256": "0f126e18988acac12ec9489faa300507bf4d274dbde3c3447296d210b7561b4a",
+      "use": "original author file"
+    },
+    {
+      "image": "brown_leather_arm_4k",
+      "sha256": "51b801826d000c3944d266f5373710ce2f3ec5f1613def3ae9e2eb1e06753b24",
+      "asset": "brown_leather",
+      "url": "https://polyhaven.com/a/brown_leather",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brown_leather/brown_leather_arm_4k.jpg",
+      "source_sha256": "4834abf5c729f041e74ebc264133985550f98645f247cc50754cc18cf05d12b4",
+      "use": "R=255 G=official ARM roughness B=255"
+    },
+    {
+      "image": "wood_floor_worn_normal_4k",
+      "sha256": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_nor_gl_4k.jpg",
+      "source_sha256": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+      "use": "original author file"
+    },
+    {
+      "image": "wood_floor_worn_color_4k",
+      "sha256": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_diff_4k.jpg",
+      "source_sha256": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+      "use": "original author file"
+    },
+    {
+      "image": "wood_floor_worn_arm_4k",
+      "sha256": "599c126c917ea047067c54845b3541f453a7976af7dcc1eb987c45fa56bf8375",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_arm_4k.jpg",
+      "source_sha256": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9",
+      "use": "R=255 G=official ARM roughness B=255"
+    },
+    {
+      "image": "grey_plaster_03_normal_4k",
+      "sha256": "a7377b60fa099a760ecdcaba6b1402abb40bd696e49e6a080080c5a4588a1fb1",
+      "asset": "grey_plaster_03",
+      "url": "https://polyhaven.com/a/grey_plaster_03",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_nor_gl_4k.jpg",
+      "source_sha256": "a7377b60fa099a760ecdcaba6b1402abb40bd696e49e6a080080c5a4588a1fb1",
+      "use": "original author file"
+    },
+    {
+      "image": "grey_plaster_03_color_4k",
+      "sha256": "7b91e4f1e5a07fd3b5f005c3c3a191ff3af4bf82988ecee44443968e5d9e3cda",
+      "asset": "grey_plaster_03",
+      "url": "https://polyhaven.com/a/grey_plaster_03",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_diff_4k.jpg",
+      "source_sha256": "7b91e4f1e5a07fd3b5f005c3c3a191ff3af4bf82988ecee44443968e5d9e3cda",
+      "use": "original author file"
+    },
+    {
+      "image": "grey_plaster_03_arm_4k",
+      "sha256": "2d662cd8f08886f3c52e413e9bd8cf4bb1c81bac077527a9e064fe452e597161",
+      "asset": "grey_plaster_03",
+      "url": "https://polyhaven.com/a/grey_plaster_03",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_arm_4k.jpg",
+      "source_sha256": "287b9ca1e321cc820aaa63eca09530a1500a50dd83101486a58e678282b60e69",
+      "use": "R=255 G=official ARM roughness B=255"
+    },
+    {
+      "image": "metal_plate_02_normal_4k",
+      "sha256": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_nor_gl_4k.jpg",
+      "source_sha256": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+      "use": "original author file"
+    },
+    {
+      "image": "metal_plate_02_color_4k",
+      "sha256": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_diff_4k.jpg",
+      "source_sha256": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+      "use": "original author file"
+    },
+    {
+      "image": "metal_plate_02_arm_4k",
+      "sha256": "d565a64d08efa990a7ff3d39e9e2c839544a3df8b0ea6819122c8d0cb49b9bd3",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_arm_4k.jpg",
+      "source_sha256": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9",
+      "use": "R=255 G=official ARM roughness B=255"
+    }
+  ],
+  "exhibit-japan-lamp": [
+    {
+      "image": "exhibit-japan-lamp-00-norm-4k",
+      "sha256": "8883b5fb2f6f9589f57e4a6ed676f3d50826f22bfb1905bccf311821ab246376",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-lamp-01-color-4k",
+      "sha256": "6e5f3d9e179c7fea33c60f95ba7485b9f96a167d329df2e6529ed5770433dd38",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-lamp-02-orm-4k",
+      "sha256": "4e0634410fdd91408293f4144f253eacd3d796e501613f009c30e4c8559d7673",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-lamp-03-color-4k",
+      "sha256": "10fdc4414c4d25ed012f7c74561bfc9b36d686ad5969379b27ca25578504e1da",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-lamp-04-norm-4k",
+      "sha256": "2ac89634b5036aae9bd6b95df1c5efd8c2d5ad3daafe3a4af291627001e94e95",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-lamp-05-color-4k",
+      "sha256": "d757d392d038b1d1defc4928295af2907b1414ea44b6e1d916406bfa9f2f4a48",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    }
+  ],
+  "exhibit-japan-workbench": [
+    {
+      "image": "exhibit-japan-workbench-07-norm-4k",
+      "sha256": "fce4c410e4733d4494e3c3c3755e9b07d0916aaca3d188af53232a384a57b6c9",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+        "normal": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+        "arm": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-08-color-4k",
+      "sha256": "fd539c40191fad10ebeed480afffd7fd27e31a73b4e4753c2d308c2c98458224",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+        "normal": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+        "arm": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-09-orm-4k",
+      "sha256": "5f85e1ace5ba5224260aec35623d6db140ca12051303e7d6a96e5ebc8fe1fb1c",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+        "normal": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+        "arm": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-10-color-4k",
+      "sha256": "3da538a623dc6da6894215f3fc1844017581c0780dbefd7835e2ad420089f916",
+      "asset": "wood_floor_worn",
+      "url": "https://polyhaven.com/a/wood_floor_worn",
+      "author": {
+        "Dimitrios Savva": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2",
+        "normal": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546",
+        "arm": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-11-norm-4k",
+      "sha256": "8883b5fb2f6f9589f57e4a6ed676f3d50826f22bfb1905bccf311821ab246376",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-12-color-4k",
+      "sha256": "10fdc4414c4d25ed012f7c74561bfc9b36d686ad5969379b27ca25578504e1da",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-13-orm-4k",
+      "sha256": "4e0634410fdd91408293f4144f253eacd3d796e501613f009c30e4c8559d7673",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-16-norm-4k",
+      "sha256": "54be966c388ec56b772052c71f01a8730ac4e105d4b38f09fc97eff88e2c41e3",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-17-color-4k",
+      "sha256": "34bb11bf3a9745d77a89a48a58d333e97347a25698c19987cb7849b51e7012a0",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-18-orm-4k",
+      "sha256": "2b73fee9639d6fd8f045fc629ed871c10adae395544dd9b1360055a1870df43a",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-19-color-4k",
+      "sha256": "b6158ddded4b2178d30a65cfca44762958bcf7327e926f457de7b4b662f73a34",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-20-orm-4k",
+      "sha256": "c56d5eb801a7783bef3a1ec95f145dea6e92563c6f0d73823e458fff828e414a",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-21-color-4k",
+      "sha256": "a1733049e3ea513e2be6665be88727cfd3bc5f45522d98049ac86709c51262c9",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    },
+    {
+      "image": "exhibit-japan-workbench-22-orm-4k",
+      "sha256": "79f75bb723681ee84fe2b6cb481bf44cb3b5823aeb50769cc882db7bc740a263",
+      "asset": "metal_plate_02",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0",
+      "source_maps": {
+        "color": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53",
+        "normal": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1",
+        "arm": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      },
+      "use": "由原生 4K 材质派生并按展品外观调色"
+    }
+  ]
+}

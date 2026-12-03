@@ -1,0 +1,623 @@
+[
+  {
+    "asset": "cobblestone_floor_04",
+    "title": "Cobblestone Floor 04",
+    "author": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/cobblestone_floor_04",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_floor_04/cobblestone_floor_04_diff_4k.jpg",
+        "md5": "5f1ce8210eb6c239fff6083484e7c911",
+        "sha256": "504d0358a0bedacea6f3c14e9bd87888b54bc5eb93b7733d0b2460a2487a2cda"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_floor_04/cobblestone_floor_04_nor_gl_4k.jpg",
+        "md5": "96748f5920320c4d6d51fa73f87709df",
+        "sha256": "62db5f5e5a5ea9734441cb4f5126fc4854b8072dace3f3d863ff870108814937"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_floor_04/cobblestone_floor_04_arm_4k.jpg",
+        "md5": "5e2d818873e96bf192801a0c44abbeb1",
+        "sha256": "6858f4482233ba319f9e4870d99f69c4c37806e4fbda07331c00d50f9b029869"
+      }
+    }
+  },
+  {
+    "asset": "concrete_floor_worn_02",
+    "title": "Concrete Floor Worn 02",
+    "author": {
+      "Dimitrios Savva": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/concrete_floor_worn_02",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_worn_02/concrete_floor_worn_02_diff_4k.jpg",
+        "md5": "fc405cf1a6a02f3918edcb41d359b045",
+        "sha256": "feb74a58dac5cbead413e7a8967d7627d585a8ee3912cf1ff53d9194f73fe09b"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_worn_02/concrete_floor_worn_02_nor_gl_4k.jpg",
+        "md5": "126528e0e36070e6bccc3af58bc0d276",
+        "sha256": "e9b9a1a1a875bbf57dd64c195ea94c0cab667783c345f4523a745ea1ebce10a8"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_worn_02/concrete_floor_worn_02_arm_4k.jpg",
+        "md5": "6e26f9fe58273c02280f02b90f503411",
+        "sha256": "31e4dbba3abe38f8367817d0064620e46a515e4458cd28f1a3b2538189d4f7f7"
+      }
+    }
+  },
+  {
+    "asset": "concrete_tile_facade",
+    "title": "Concrete Tile Facade",
+    "author": {
+      "Charlotte Baglioni": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/concrete_tile_facade",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_tile_facade/concrete_tile_facade_diff_4k.jpg",
+        "md5": "2f8131424885ba2b4ed792dd70e3e589",
+        "sha256": "ddf4cdf255456998168a623f64eeb8c9563b774c67c9017f5f506ba9effae78c"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_tile_facade/concrete_tile_facade_nor_gl_4k.jpg",
+        "md5": "f2e7c44174c3bfd92601fdbdb8958de3",
+        "sha256": "a31336021e15b372951f24d256446c34b6acd6cffab6eb2009b9ab2dac579864"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_tile_facade/concrete_tile_facade_arm_4k.jpg",
+        "md5": "cc7a40c4bd3d0245f7435acc1a808de1",
+        "sha256": "c3f581d296dc2fa0bdb9365354333587d24188295f4f94254fad2860d2f54ece"
+      }
+    }
+  },
+  {
+    "asset": "corrugated_iron_02",
+    "title": "Corrugated Iron 02",
+    "author": {
+      "Jenelle van Heerden": "Processing",
+      "Sergej Majboroda": "Photography"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/corrugated_iron_02",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/corrugated_iron_02/corrugated_iron_02_diff_4k.jpg",
+        "md5": "e8e719389aa0980ff5fb0f0461e64d89",
+        "sha256": "7dc732e732522909eaa8cd94c432dc4e7dd83c1cd12497fdc42636d9d6ddf876"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/corrugated_iron_02/corrugated_iron_02_nor_gl_4k.jpg",
+        "md5": "ef53087864e2f803c8278b6463fd8128",
+        "sha256": "af9b2bd5dd8fc4fde7a1f32a752782c098ba015d64499e9a3c67a43dc62c1668"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/corrugated_iron_02/corrugated_iron_02_arm_4k.jpg",
+        "md5": "7e9a94d69df2da04e6b56f8304f75be1",
+        "sha256": "1e80420a5c4af42183a7d765c2dbc90fd173f110f7d4894c7910471541e3cff6"
+      }
+    }
+  },
+  {
+    "asset": "factory_brick",
+    "title": "Factory Brick",
+    "author": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/factory_brick",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/factory_brick/factory_brick_diff_4k.jpg",
+        "md5": "db32cce5cffe850630499d20afa9a774",
+        "sha256": "03c227e52dbd2136d203097b6379fc4c659f785d9223e643247e058e5403be7b"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/factory_brick/factory_brick_nor_gl_4k.jpg",
+        "md5": "11072059183a9b868407ce50a389f800",
+        "sha256": "5676cd62fadb6b46f5c8a0331e5b686853fe86c001309a1b8938c5d9700530a7"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/factory_brick/factory_brick_arm_4k.jpg",
+        "md5": "c881e53eaae67fa3265eab3c05d38e63",
+        "sha256": "55d95e91e3d427c248b72d9c0ccf29054e4cecf15b1f703b69a641bd155dc3fe"
+      }
+    }
+  },
+  {
+    "asset": "grey_plaster_03",
+    "title": "Grey Plaster 03",
+    "author": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/grey_plaster_03",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_diff_4k.jpg",
+        "md5": "e86dba9dc4fd562b6f267635099cf2eb",
+        "sha256": "7b91e4f1e5a07fd3b5f005c3c3a191ff3af4bf82988ecee44443968e5d9e3cda"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_nor_gl_4k.jpg",
+        "md5": "5702c8c5257c263a1942fc6ac47b14ec",
+        "sha256": "a7377b60fa099a760ecdcaba6b1402abb40bd696e49e6a080080c5a4588a1fb1"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grey_plaster_03/grey_plaster_03_arm_4k.jpg",
+        "md5": "b355f9cbcbdbf1a7b6e01fef36e67128",
+        "sha256": "287b9ca1e321cc820aaa63eca09530a1500a50dd83101486a58e678282b60e69"
+      }
+    }
+  },
+  {
+    "asset": "homecoming_center_rooftop",
+    "title": "Homecoming Center Rooftop",
+    "author": {
+      "Dario Barresi": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/homecoming_center_rooftop",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/homecoming_center_rooftop_4k.hdr",
+        "md5": "eddc68018f9b22268b46a468548ccc3c",
+        "sha256": "6476c94d351e15dd9a1bfdc964fe4362e5ea665400ca025f2b7151c8fee61758"
+      }
+    }
+  },
+  {
+    "asset": "hotel_rooftop_balcony",
+    "title": "Hotel Rooftop Balcony",
+    "author": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/hotel_rooftop_balcony",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/hotel_rooftop_balcony_4k.hdr",
+        "md5": "407f51285059320889ac78fe20b6ed61",
+        "sha256": "1a199212587294614ae6b7f565e7b3978faf93900386cd6adb5a086cfc6c6b14"
+      }
+    }
+  },
+  {
+    "asset": "marble_01",
+    "title": "Marble 01",
+    "author": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/marble_01",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_diff_4k.jpg",
+        "md5": "f908003ccca4c746aa3e5564c6940a35",
+        "sha256": "3c7805a8988323b46d45d747530b659b4aa46e5bfa0b57c3d21083a403de229d"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_nor_gl_4k.jpg",
+        "md5": "7a5d99efb20c0cf961c5f0896403fa0b",
+        "sha256": "ca7efbe72f13bf156545485762307e91d6077b06746dc7cc1742908cf9873cbd"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_arm_4k.jpg",
+        "md5": "f52af8389a385e8668ff77a65081ebc7",
+        "sha256": "d28423e9a9aca1c1dbc090d8ecf5b312114ffcf9dc7a35af291709ca46ddafd0"
+      }
+    }
+  },
+  {
+    "asset": "metal_plate_02",
+    "title": "Metal Plate 02",
+    "author": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/metal_plate_02",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_diff_4k.jpg",
+        "md5": "c4370bd32fb9dd0f2ce58d4c2ede618e",
+        "sha256": "8f87ae49fa2e8245db08f18d4847fbdd75f2ef03c6405c7f90679b137541bb53"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_nor_gl_4k.jpg",
+        "md5": "c262a7bd862510551b5912fad22066d7",
+        "sha256": "7b5ddff95f81da6575e5f20694b0a4330a158ef479ed5c489492db805987e8e1"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_arm_4k.jpg",
+        "md5": "f8c78b487f5758b2fbf94542e9d93dbc",
+        "sha256": "9d731995e12982029a3cb5f65c9b3d94feaf4ea0920d5f1ab1261dc58ffe5eb9"
+      }
+    }
+  },
+  {
+    "asset": "modern_buildings_2",
+    "title": "Modern Buildings 2",
+    "author": {
+      "Alexander Scholten": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/modern_buildings_2",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/modern_buildings_2_4k.hdr",
+        "md5": "1cb6deca82beea13e149237151d5d619",
+        "sha256": "0b3a5c76f84bfc309c03835ba977ac5af520f3b715cde25eaec4aa2c4dfa9c67"
+      }
+    }
+  },
+  {
+    "asset": "plastered_wall_02",
+    "title": "Plastered Wall 02",
+    "author": {
+      "Charlotte Baglioni": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/plastered_wall_02",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/plastered_wall_02/plastered_wall_02_diff_4k.jpg",
+        "md5": "9d0a03f193b5cfee399bef6c3a5aa12c",
+        "sha256": "dc3fbfbf4706938b4dac590c3c86c22e4d24dde4e831b28d1e27b06f85d22811"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/plastered_wall_02/plastered_wall_02_nor_gl_4k.jpg",
+        "md5": "ad43acaf8af531f866ea1066f5c83986",
+        "sha256": "9bb47c786b752db07bb762e68dfe69f8e7fdeae6f34f4db5a590bc21c171ca6e"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/plastered_wall_02/plastered_wall_02_arm_4k.jpg",
+        "md5": "57cef0bd3cf4a056878070edc4beb273",
+        "sha256": "ccee4e285020663b12205c1127effd231a7a8adefdd6cdb9cd710076c795a49d"
+      }
+    }
+  },
+  {
+    "asset": "potsdamer_platz",
+    "title": "Potsdamer Platz",
+    "author": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/potsdamer_platz",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/potsdamer_platz_4k.hdr",
+        "md5": "b4c21592f6ac09b9be8144afd495b715",
+        "sha256": "ab4d2ddaf06cae4ee2809236732befb052eb94523e946a777f821bbb76b498dc"
+      }
+    }
+  },
+  {
+    "asset": "rooftop_day",
+    "title": "Rooftop Day",
+    "author": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/rooftop_day",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/rooftop_day_4k.hdr",
+        "md5": "fa213f3b47eb1220ca199bfe5ec69fc5",
+        "sha256": "e69469c04402affe29788f298d7e56d8d592e146a08eb83efbab05da31ad605a"
+      }
+    }
+  },
+  {
+    "asset": "rough_linen",
+    "title": "Rough Linen",
+    "author": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/rough_linen",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4105
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rough_linen/rough_linen_diff_4k.jpg",
+        "md5": "8baff705eca1ecca5eefce25563b4b78",
+        "sha256": "dca61aacd6cf3194681070cede3c16a3b61a32cb3eef5bf4c52db698b2286d3d"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4105
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rough_linen/rough_linen_nor_gl_4k.jpg",
+        "md5": "b5e671bbe0c658edc84c25f973a3577d",
+        "sha256": "1a591b2acd7e61f3511e483a731c5f18847cce36ec501d669b853b30c203d422"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4105
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rough_linen/rough_linen_arm_4k.jpg",
+        "md5": "a9ddf2d3281e8e22bf99e1a6bb7d28b0",
+        "sha256": "3793684c32af668183155df6a4f6485494e4bc16fdca7e7c70bcb10b1805e54b"
+      }
+    }
+  },
+  {
+    "asset": "shanghai_bund",
+    "title": "Shanghai Bund",
+    "author": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/shanghai_bund",
+    "maps": {
+      "panorama": {
+        "path": "panorama.hdr",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/shanghai_bund_4k.hdr",
+        "md5": "8ea5ea7bbd5f862aa6010334bab8a822",
+        "sha256": "2e72825fd2502ae649f59035ecc9887c7d217dfe1a32e7915146d587fa2816e3"
+      }
+    }
+  },
+  {
+    "asset": "terrazzo_tiles",
+    "title": "Terrazzo Tiles",
+    "author": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/terrazzo_tiles",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/terrazzo_tiles/terrazzo_tiles_diff_4k.jpg",
+        "md5": "b982c11ed500346ef9d3523b78e68b98",
+        "sha256": "e359b1f4e0113eb882561a181558d28d7b631e2991d951fe4e9d5883c5daf12f"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/terrazzo_tiles/terrazzo_tiles_nor_gl_4k.jpg",
+        "md5": "e83e48890ffbf126ec5760d1d8cc2143",
+        "sha256": "ef72dc5bb10c65f259cb16217379757253d6ffb9a8ba35cca795fcc49678ac3e"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/terrazzo_tiles/terrazzo_tiles_arm_4k.jpg",
+        "md5": "3c4ef958ee33da276870513bbee92816",
+        "sha256": "30f272af9ce816dffe921bfe6e160cf2ca9ae1a96a07a05aa9a7b2507651b4d1"
+      }
+    }
+  },
+  {
+    "asset": "wood_floor_worn",
+    "title": "Wood Floor Worn",
+    "author": {
+      "Dimitrios Savva": "All"
+    },
+    "license": "CC0",
+    "url": "https://polyhaven.com/a/wood_floor_worn",
+    "maps": {
+      "color": {
+        "path": "color.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_diff_4k.jpg",
+        "md5": "91e3f8b4f0176ab4dc266321c5bdcbe6",
+        "sha256": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2"
+      },
+      "normal": {
+        "path": "normal.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_nor_gl_4k.jpg",
+        "md5": "3379c9d860cb3edd03cd2bf64689e0d1",
+        "sha256": "584b82439fbb9eda8f0e979cfe0540763d1ed1f46970a3df2046cc3a59429546"
+      },
+      "arm": {
+        "path": "arm.jpg",
+        "dimensions": [
+          4096,
+          4096
+        ],
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_floor_worn/wood_floor_worn_arm_4k.jpg",
+        "md5": "a4c257885795aa94256b7373aedfb790",
+        "sha256": "cdce7dac48fae5cb1149a5bf54b001f66a6cf942ebc12c07f6b7dbaac88eb0d9"
+      }
+    }
+  }
+]

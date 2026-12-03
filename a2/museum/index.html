@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142a2b"><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tour.css">
+  <title>被改写的劳动心智 · 三馆漫游</title>
+  <script defer src="./three.js"></script><script defer src="./meshopt.js"></script>
+  <script defer src="./character-surface.js"></script><script defer src="./tour.js"></script>
+</head>
+<body>
+<canvas id="world" tabindex="-1" aria-label="展馆实景，可以用键盘或触屏行走"></canvas>
+<section id="lobby">
+  <div id="cover"></div><div class="vignette"></div>
+  <header>
+    <a id="course-home" href="../index.html#foyer">← 课程首页</a>
+    <div><button class="lang">EN</button></div>
+  </header>
+  <div class="intro">
+    <p class="sup" id="kicker">文明与交流 · 三馆漫游</p>
+    <h1 id="title">被改写的<br>劳动心智</h1>
+    <p id="summary"></p>
+    <div class="start">
+      <button id="enter">进入展馆　↗</button>
+      <select id="quality" aria-label="画质">
+        <option value="eco">节能</option><option value="balanced" selected>均衡</option><option value="high">精细</option>
+      </select>
+      <a id="film" href="../media/museum.mp4">观看实录</a>
+    </div>
+    <div id="progress" hidden></div>
+    <small id="introstatus" role="status"></small>
+    <noscript>请启用 JavaScript 或观看实录。 Enable JavaScript or watch the recorded tour.</noscript>
+  </div>
+  <nav id="chooser" aria-label="选择起始展馆">
+    <button data-hall="japan" aria-pressed="true"><em>01</em><span>日本计时工场</span></button>
+    <button data-hall="china" aria-pressed="false"><em>02</em><span>民国印刷街</span></button>
+    <button data-hall="tower" aria-pressed="false"><em>03</em><span>当代正念中庭</span></button>
+  </nav>
+</section>
+<main id="visitor" hidden>
+  <header>
+    <button id="location" aria-controls="plan" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5L9 2l6 3 7-3v17l-7 3-6-3-7 3V5Zm7-3v17m6-14v17"/></svg>
+      <strong id="where"></strong><span id="location-label"></span>
+    </button>
+    <div><button class="lang">EN</button><button id="back">返回入口</button></div>
+  </header>
+  <aside id="plan" hidden>
+    <canvas id="plan-map" width="580" height="340"></canvas>
+    <div id="guide-legend"></div>
+  </aside>
+  <article id="label" hidden aria-live="polite"><small id="era"></small><h2 id="caption-title"></h2>
+    <p id="caption" lang="zh-CN"></p><p id="english" lang="en"></p>
+  </article>
+  <div id="loading" role="status"></div>
+  <footer>
+    <span id="instructions">WASD / 方向键移动 · 拖动或 Q / E 转向 · Shift 快走</span>
+    <div><button id="focus" aria-pressed="false">近看</button><button id="interact" aria-pressed="false">远读展签</button></div>
+  </footer>
+  <div id="stick" aria-label="触摸移动摇杆"><i></i></div>
+</main>
+</body></html>
+

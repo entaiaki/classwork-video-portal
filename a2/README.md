@@ -1,21 +1,14 @@
-# Rewritten Minds at Work — 2D preview
+# Rewritten Minds at Work · 被改写的劳动心智
 
-Version: `CV-A2-12-COPY-2D-20261117`  
-Scheme: `CV-A2-12-scheme-v2` (Psychology × Economic)
+[Exhibition and evidence desk](https://entaiaki.github.io/classwork-video-portal/a2/) · [Walkable galleries](https://entaiaki.github.io/classwork-video-portal/a2/museum/) · [56-second silent tour](https://entaiaki.github.io/classwork-video-portal/a2/media/museum.mp4)
 
-This folder is a **work-in-progress 2D preview** of an Assignment Two project (*Rewritten Minds at Work* / 《被改写的劳动心智》). It is the inspection-bench-first fallback: the thesis, three cases, four-column comparison, and three-condition judgments work without WebGL.
+The three settings explore how psychological practices moved between institutions in Japan, Republican China and the United States. Scenes, people and gestures are AI-assisted reconstructions. Historical readings are linked at the [evidence desk](https://entaiaki.github.io/classwork-video-portal/a2/#sources). The original bilingual evidence and preset judgments remain in [inspection-bench.json](content/inspection-bench.json).
 
-How to open:
+## Run locally
 
-- On GitHub Pages, use the `/a2/` path of this repository (for example `.../classwork-video-portal/a2/`).
-- Locally, open `index.html`, or serve the parent directory so this folder is reached as `/a2/`.
+Serve the repository over HTTP and open /a2/. No build step or account is required. The evidence desk and film work independently of WebGL. Use WASD or arrow keys to walk and drag to look around. On touchscreens use the movement pad and drag on the scene. Look at a person or exhibit to reveal a caption.
 
-`a2/content/inspection-bench.json` is the locked source copy (from this folder, `content/inspection-bench.json`). The same JSON is already embedded in `index.html`, so the preview does not need a network request.
+The browser edition uses compressed geometry and textures, a smaller set of models for economy mode and local decoders. The high-detail Windows build is separate. The film was recorded in Unreal Engine and may look different from the live browser view.
 
-What this preview is not:
+[Production notes and sources](museum/credits/制作来源.txt) · [Three.js license](museum/THREE-LICENSE.txt) · [meshoptimizer license](museum/credits/meshoptimizer-LICENSE.md)
 
-- 3D scenes and WebGL are **not** included. The 3D control on the page is disabled on purpose.
-- Independent quality review and live UX review are in progress and have **not** been completed. Publishing this preview is not an acceptance pass and is not the final course submission.
-- A 60-second demo recording and the separate English slide deck are not part of this folder.
-
-This `/a2/` path is separate from the classwork video portal homepage and does not replace it.

@@ -1,0 +1,9 @@
+被改写的劳动心智  /  Rewritten Minds at Work
+
+三馆是面向历史问题设计的情境展览。展陈人物为虚构角色。人物形象、动作、商业招牌与街心钟塔的四张报页为策展重构。钟面固定在十点十分。四视图和建模使用 AI 辅助，通过 Tripo Studio、Blender 和 Unreal Engine 完成造型、修整与展陈。影片和入口图取自 Windows 版实景。历史影印页和素材出处列在本目录。
+
+网页以 Three.js 实时计算光照。网络版在原工程基础上简化网格、缩小贴图，保留人物骨骼动画。素材清单中列出的规格和校验值对应源文件。网页用较小的文件，节能档还会在载入时缩小纹理。
+
+The halls are interpretive reconstructions. People are fictional. Poses, shop signs and the four pages at the reading kiosk were created for this exhibition. The clock shows a fixed time. Model production used AI assistance, Tripo Studio, Blender and Unreal Engine. Entry images and the video come from the Windows build. See this directory for archival and material sources.
+
+The web edition uses Three.js lighting, reduced meshes, smaller textures and skeletal animation. Asset sizes and checksums in the source lists describe the originals. Economy mode further reduces texture size during loading.

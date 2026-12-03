@@ -1,0 +1,33 @@
+[
+  {
+    "asset": "industrial_sunset_02",
+    "author": {
+      "Sergej Majboroda": "All"
+    },
+    "source": "https://polyhaven.com/a/industrial_sunset_02",
+    "license": "CC0",
+    "file": "industrial_sunset_02.hdr",
+    "sha256": "79932a707cd0269e289638b181cdcaa13071556e0ec30ceadbf070da8bb457f8"
+  },
+  {
+    "asset": "urban_courtyard_02",
+    "author": {
+      "Sergej Majboroda": "All"
+    },
+    "source": "https://polyhaven.com/a/urban_courtyard_02",
+    "license": "CC0",
+    "file": "urban_courtyard_02.hdr",
+    "sha256": "e948119143c4170d32ff16bdb7faa6c94db117eb6335980941c229cb4d484358"
+  },
+  {
+    "asset": "symmetrical_garden_02",
+    "author": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "source": "https://polyhaven.com/a/symmetrical_garden_02",
+    "license": "CC0",
+    "file": "symmetrical_garden_02.hdr",
+    "sha256": "f14afaeb4ddd5ed4624b459a87f44cfc8215d4346fac0bb72304348c9a15dec7"
+  }
+]
