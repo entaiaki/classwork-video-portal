@@ -82,7 +82,7 @@ function status(){
     setText('introstatus',frac<100?tr('正在载入 ','Downloading ')+frac+'%':tr('正在准备材质和光影…','Preparing materials and lighting…'));
     $('progress').style.setProperty('--loaded',frac+'%');
   }else if(size>0){
-    setText('introstatus',tr('本馆约 ','First hall ~ ')+Math.ceil(size/1e6)+' MB'+tr('，走近暗廊再载入下一馆。',' · Other halls load as you walk.'));
+    setText('introstatus',tr('本馆约 ','First hall ~ ')+Math.ceil(size/1e6)+' MB'+tr('，行进时预载邻馆。',' · Other halls load as you walk.'));
   }
 }
 for(const b of document.querySelectorAll('.lang'))b.onclick=()=>{en=!en;updateLanguage()};
@@ -173,19 +173,19 @@ function fetchModel(url){
     const res=await fetch(path,{signal:handle.signal,cache:'default'});
     if(!res.ok)throw Error('HTTP '+res.status);
     let data;
-    if(loadingHall&&res.body?.getReader){
+    if(res.body?.getReader){
       const bytes=new Uint8Array(assetSize(url)),reader=res.body.getReader();
       let pos=0;
       for(;;){
         const chunk=await reader.read();
         if(chunk.done)break;
         bytes.set(chunk.value,pos);pos+=chunk.value.byteLength;
-        if(loadingHall&&!handle.signal.aborted){progress.set(url,pos);status();}
+        if(!handle.signal.aborted){progress.set(url,pos);if(loadingHall)status()}
       }
       if(pos!==bytes.length)throw Error(tr('文件不完整，请刷新页面。','Incomplete download. Reload this page.'));
       data=bytes.buffer;
     }else data=await res.arrayBuffer();
-    if(loadingHall){progress.set(url,data.byteLength);status()}
+    progress.set(url,data.byteLength);if(loadingHall)status()
     return data;
   })().catch(e=>{if(requests.get(url)===r)requests.delete(url);throw e});
   return r.job;
@@ -195,7 +195,7 @@ function prefetch(id){
   if(warming===id)return;
   warming=id;const seq=++warmSeq;fetched.clear();
   for(const [url,r] of requests)if(r.id!==id&&r.id!==activeHall&&r.id!=='tunnels'){
-    r.handle.abort();requests.delete(url);
+    r.handle.abort();requests.delete(url);progress.delete(url);
   }
   if(!id)return;
   // Keep only compressed network bytes here. Decoding the next hall waits
@@ -481,11 +481,13 @@ bundle.ready=!controller.signal.aborted;
   })();return bundle;
 }
 function evict(id){
+  for(const path of urls(id))progress.delete(path);
   const r=rooms.get(id);if(!r)return;r.controller.abort();r.reflection?.dispose();
   for(const {mixer} of r.performers){mixer.stopAllAction();mixer.uncacheRoot(mixer.getRoot());}
   r.performers.length=0;scene.remove(r.g);dispose(r.g);rooms.delete(id);spotlights.delete(id);
 }
 let streamX=null;
+const visited=new Set(),seenLabels=new Set();
 // Physical sliding leaves live with the tunnels. Even a cold transfer never
 // exposes the equirectangular environment through an unloaded room entrance.
 const vestibules=[];
@@ -571,6 +573,7 @@ function stream(){
     else id=activeHall||ids[offset];
   }
   if(id!==activeHall){
+    seenLabels.clear();
     activeHall=id;
     for(const key of rooms.keys())if(key!==id){evict(key);renderer.renderLists.dispose();resetSky();}
     if(warming!==id)prefetch(id);
@@ -579,13 +582,23 @@ function stream(){
   const i=ids.indexOf(id),dx=player.x-i*72;
   r.fromCenter=Math.abs(dx);
   if(!r.ready)return;
-  // Do not speculatively load another room at the starting position.
-  // Approach from within 8 m of a door or enter the corridor first.
-  const step=Math.sign(dx),fromInside=Math.abs(dx)<25;
-  const near=fromInside&&player.z<.6&&Math.abs(dx)>=16&&Math.abs(player.y-step*4)<7;
-  if(near&&step*walking>0&&ids[i+step]&&!navigator.connection?.saveData)prefetch(ids[i+step]);
-  else if(step*walking>0&&r.fromCenter>26&&r.fromCenter<32&&ids[i+step])prefetch(ids[i+step]);
-  else if(warming===id||r.fromCenter<6)prefetch(null);
+  visited.add(id);
+  if(warming===id)prefetch(null);
+  if(player.z>.60||!walking)return;
+  // One existing, decoded room plus at most one compressed transfer.
+  // Do not cancel a speculative transfer when circling back across the
+  // hall. Change the destination only at a real corridor.
+  const heading=Math.sign(walking),ahead=dx*heading,target=ids[i+heading];
+  if(!target)return;
+  if(ahead>=24&&ahead<32){prefetch(target);return}
+  if(warming||Math.abs(dx)>24)return;
+  const net=navigator.connection;
+  if(net?.saveData)return;
+  const limited=net?.type==='cellular'||['slow-2g','2g'].includes(net?.effectiveType);
+  const near=ahead>=16&&Math.abs(player.y-heading*4)<7;
+  const early=!limited&&!visited.has(target)&&
+    (ahead>=2||seenLabels.size>=2&&ahead>=-9);
+  if(early||near)prefetch(target);
 }
 function world(){
   if(!guidePromise)guidePromise=fetch(fileUrl('museum','guide.json')).then(r=>{
@@ -835,6 +848,7 @@ function captions(dt){
     if(!same){alpha=0;paintCaption(best)}
     activeCaption=best;alpha=Math.min(1,alpha+dt*.80);
   }else{activeCaption=null;alpha=0}
+  if(activeCaption?.person&&alpha>.5)seenLabels.add(activeCaption.id);
   const card=$('label');
   card.hidden=alpha<.012;
   if(!activeCaption||card.hidden)return;
@@ -891,6 +905,13 @@ function loop(t){
   if(composer)composer.render();else renderer.render(scene,camera);
   const r=rooms.get(activeHall);
   if(r?.ready)setText('loading','');
+  else if(r&&!r.error){
+    if(!r.paths)r.paths=urls(activeHall);
+    const size=r.paths.reduce((n,path)=>n+assetSize(path),0);
+    const done=r.paths.reduce((n,path)=>n+(progress.get(path)||0),0);
+    const pct=Math.min(100,Math.floor(100*done/size));
+    setText('loading',names[activeHall]+' · '+(pct===100?tr('准备光影…','Preparing light…'):tr('载入 ','Loading ')+pct+'%'));
+  }
   else if(r?.error)setText('loading',tr('载入失败。请返回入口再试。','Load failed. Return to the lobby to retry.'));
 }
 function showBusy(busy){
@@ -901,7 +922,7 @@ function showBusy(busy){
 function clean(){
   for(const id of rooms.keys())evict(id);
   for(const r of requests.values())r.handle.abort();
-  requests.clear();progress.clear();resetSky();
+  requests.clear();progress.clear();visited.clear();seenLabels.clear();resetSky();
   activeHall=warming=lastLightRoom=null;warmSeq++;
   renderer?.renderLists.dispose();
 }

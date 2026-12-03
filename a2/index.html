@@ -215,6 +215,12 @@ nav.tabs button:focus-visible{outline-offset:-3px}
 }
 
 #screen .transcript{padding:8px 17px 14px;color:#eee9df;font:16px/1.55 var(--ui)}.transcript summary{color:var(--gold)}.transcript ul{padding:0;list-style:none}.transcript li{padding:12px 0;border-top:1px solid #eee2}.transcript p{margin:4px 0}#screen [data-time]{font:15px monospace;background:#294446;color:var(--gold);padding:9px 10px;margin-right:6px}#screen{width:min(1100px,94vw,127vh)}
+.budget{display:flex;align-items:center;gap:12px;font:13px var(--ui);color:#d4d6cc;margin-top:12px}
+.budget select{color-scheme:dark;padding:6px 22px 6px 2px;background-color:var(--dark);color:var(--paper);border:0;border-bottom:1px solid #c9c2a979;cursor:pointer;font:14px var(--ui);max-width:100%;min-height:34px}
+.budget select:focus-visible{outline:2px solid var(--gold)}
+@media(min-width:761px){.book{padding-block:clamp(32px,4.5vh,92px)}}
+@media(max-width:430px){.budget{gap:6px;font-size:12px}.budget select{font-size:13px;padding-right:4px;min-height:38px}.book{padding-block:24px}.stops button,.stops button:first-child{padding:12px 2px 15px}}
+@media(max-width:360px){.budget{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -240,6 +246,13 @@ nav.tabs button:focus-visible{outline-offset:-3px}
         <a class="ticket" id="enter-local-3d" href="museum/index.html?case=1&amp;start=1">进入展馆 <span>Enter in 3D</span><i aria-hidden="true">↗</i></a>
         <a href="#film" class="film-link"><b aria-hidden="true">▷</b> 56s · 看实录</a>
       </div>
+      <label class="budget" for="quality">本馆模型 · Models
+        <select id="quality">
+          <option value="eco">省流 Lite</option>
+          <option value="balanced" selected>均衡 Balanced</option>
+          <option value="high">精细 High</option>
+        </select>
+      </label>
     </div>
     <div class="plate" aria-label="Gallery preview">
       <a class="visual" id="piclink" href="museum/index.html?case=1&amp;start=1" aria-label="Enter the factory">
@@ -1132,6 +1145,24 @@ function caseLead(cs){
     ['atrium','当代中庭 · United States','A bronze ring and spiral stairs in a glass office atrium','When a company teaches mindfulness, who decides what the practice is for?','公司开设正念课，练习的目标由谁来定？']
   ]
   let current = -1, generation = 0
+  const params=new URLSearchParams(location.search), quality=$('quality')
+  const sizes=[[36.2, 13.8], [39.9, 16.5], [25.6, 9.6]]
+  const net=navigator.connection
+  const light=matchMedia('(pointer:coarse)').matches || net?.saveData || /2g|3g/.test(net?.effectiveType || '')
+  quality.value=['balanced','eco','high'].includes(params.get('quality'))?params.get('quality'):(light?'eco':'balanced')
+  function route(n){
+    return 'museum/index.html?case='+n+'&start=1'+(params.get('lang')==='en'?'&lang=en':'')+'&quality='+quality.value
+  }
+  function updateLinks(){
+    $('piclink').href = $('enter-local-3d').href = route(current+1)
+    Array.from(quality.options).forEach((o,j)=>{
+      o.textContent=['省流 Lite','均衡 Balanced','精细 High'][j]+' · '+sizes[current][j===0?1:0]+' MB'
+    })
+    for(const a of document.querySelectorAll('.case-intro a[href*="museum/index"]')){
+      a.href=route(new URL(a.href).searchParams.get('case'))
+    }
+  }
+  quality.onchange=updateLinks
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const picture=$('picture')
   function reveal(file,alt,animate){
@@ -1154,7 +1185,7 @@ function caseLead(cs){
     document.querySelector('.ask p[lang]').textContent = zh
     $('index').textContent = '0'+(r+1)+'   /   03'
     $('place').textContent = place
-    $('piclink').href = $('enter-local-3d').href = 'museum/index.html?case='+(r+1)+'&start=1'
+    updateLinks()
     $('piclink').setAttribute('aria-label','Enter '+ place)
     reveal(file,alt,animate)
     stops.forEach((b,i) => b.setAttribute('aria-pressed',String(i===r)))
@@ -1177,12 +1208,10 @@ function caseLead(cs){
     finger=null
   }
   pic.onclick=e=>{if(swiped&&e.detail){e.preventDefault();swiped=false}}
-  if(new URLSearchParams(location.search).get('lang')==='en'){
-    document.addEventListener('click',e=>{
-      const a=e.target.closest('a[href^="museum/"]')
-      if(a && !a.search.includes('lang=')) a.search+='&lang=en'
-    })
-  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('.case-intro a[href*="museum/index"]')
+    if(a)a.href=route(new URL(a.href).searchParams.get('case'))
+  })
   document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => showRoom((current+3+Number(b.dataset.step))%3))
   const screen = $('screen'), player = $('player')
   function film(){
