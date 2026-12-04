@@ -41,7 +41,7 @@ const skies=new Map(),sightRay=new T.Ray(),box=new T.Box3(),crossing=new T.Vecto
 const requests=new Map(),links={},progress=new Map(),assetHeaders={"./assets/exhibit/exhibit-china-printshop.glb":["china",4002220,1940636],"./assets/exhibit/exhibit-china-typecase.glb":["china",1148312,471740],"./assets/exhibit/exhibit-japan-lamp.glb":["japan",975472,338984],"./assets/exhibit/exhibit-japan-workbench.glb":["japan",2880712,1546992],"./assets/exhibit/exhibit-mill-cotton.glb":["japan",697352,608476],"./assets/exhibit/exhibit-street-cart.glb":["china",1110036,1510476],"./assets/exhibit/exhibit-street-clock.glb":["china",7461612,2343076],"./assets/exhibit/exhibit-street-papers.glb":["china",713596,344420],"./assets/exhibit/exhibit-tower-breath.glb":["tower",989728,444480],"./assets/exhibit/exhibit-tower-pack.glb":["tower",480300,183116],"./assets/geometry/china.glb":["china",9669788,4438200],"./assets/geometry/japan.glb":["japan",11784716,4464696],"./assets/geometry/tower.glb":["tower",9206544,3534116],"./assets/geometry/tunnels.glb":["tunnels",946100,608536],"./assets/sculpture/china-counselor.glb":["china",1897660,700048],"./assets/sculpture/china-customer.glb":["china",3116868,890144],"./assets/sculpture/china-printer.glb":["china",1694868,522384],"./assets/sculpture/china-runner.glb":["china",2216344,779652],"./assets/sculpture/china-vendor.glb":["china",3280392,998996],"./assets/sculpture/china.glb":["china",2645752,920556],"./assets/sculpture/japan-carrier.glb":["japan",4628972,1259988],"./assets/sculpture/japan-clerk.glb":["japan",2113764,687500],"./assets/sculpture/japan-feeder.glb":["japan",1770904,695920],"./assets/sculpture/japan-inspector.glb":["japan",3177428,1004108],"./assets/sculpture/japan-roving.glb":["japan",1455856,498420],"./assets/sculpture/japan-winder.glb":["japan",1892248,681908],"./assets/sculpture/japan-worker.glb":["japan",2103164,704896],"./assets/sculpture/japan.glb":["japan",1789040,676416],"./assets/sculpture/tower-attendee.glb":["tower",2085960,642136],"./assets/sculpture/tower-clinician.glb":["tower",2405084,795168],"./assets/sculpture/tower-coach.glb":["tower",2136704,752840],"./assets/sculpture/tower-colleague.glb":["tower",2322660,774996],"./assets/sculpture/tower-visitor.glb":["tower",2632992,910020],"./assets/sculpture/tower.glb":["tower",2410204,916780]};
 function setText(id,value){if($(id).textContent!==value)$(id).textContent=value}
 function fileUrl(kind,id){
-  if(kind==='museum')return './assets/guide.json';
+  if(kind==='museum')return './assets/guide.json?v=daylight';
   const ext=kind==='sky'||kind==='photo'?'.jpg':'.glb';
   return './assets/'+kind+'/'+id+ext;
 }
@@ -204,6 +204,48 @@ function prefetch(id){
   const next=async()=>{while(warmSeq===seq&&warming===id&&queue.length){const u=queue.shift();if(!fetched.has(u))await fetchModel(u)}};
   for(let i=0;i<3;i++)next().catch(()=>{}); // Any failed request is retried on demand.
 }
+// The atrium shell and bronze see the open skylight. Keep this bounce
+// separate from the people, the corridor materials and the room light pool.
+function atriumDaylight(m){
+  if(m.name==='Low-iron exterior glazing'){
+    m.opacity=.025;
+    m.depthWrite=false;
+    m.fog=false;
+    return;
+  }
+  const skyline=/^Metropolitan daylight/.test(m.name);
+  const facade=/^(City |District glass)|city concrete/i.test(m.name);
+  // Four LDR city plates already contain their own distant atmospheric
+  // perspective. Avoid a second layer of exponential fog on them.
+  if(skyline||facade)m.fog=false;
+  if(m.name==='Lamp')return;
+  m.customProgramCacheKey=()=>skyline?'city-plate':facade?'city-facade':'atrium-bounce';
+  m.onBeforeCompile=shader=>{
+    if(skyline){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        vec3 city = diffuseColor.rgb;
+        float overcast = min(city.r,min(city.g,city.b));
+        vec3 clear = mix(vec3(.19,.63,1.42),vec3(.90,1.28,1.7),smoothstep(.68,.89,overcast));
+        outgoingLight = city * mix(vec3(1.84,2.06,2.42),clear*1.43,smoothstep(.34,.60,overcast));
+        #include <opaque_fragment>`);
+      return;
+    }
+    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',
+      '#include <lights_fragment_end>\n'+(facade?`
+        reflectedLight.indirectDiffuse *= vec3(1.75,2.05,2.68);
+        reflectedLight.indirectSpecular *= vec3(1.65,2.02,2.68);
+        reflectedLight.directDiffuse *= vec3(1.55,1.43,1.39);
+        totalEmissiveRadiance *= vec3(1.32,1.55,1.93);
+      `:`
+        reflectedLight.indirectDiffuse *= vec3(2.05,1.99,2.53);
+        reflectedLight.indirectSpecular *= vec3(1.57,1.63,2.13);
+        reflectedLight.directDiffuse *= vec3(2.38,2.32,2.35);
+        reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(.110,.108,.180);
+      `));
+  };
+}
+
+
 async function asset(url,signal){
   const data=await fetchModel(url);
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
@@ -221,6 +263,7 @@ async function asset(url,signal){
     for(const m of mats){
       if(visited.has(m))continue;
       visited.add(m);
+      if(url.endsWith('/geometry/tower.glb')||url.endsWith('/exhibit-tower-breath.glb'))atriumDaylight(m);
       if(url.endsWith('/tunnels.glb') && /passage wall|passage floor|overhead/i.test(m.name)){
         // Warm indirect wall bounce. Low-brightness screens still resolve
         // the grain and the corner between lights, with no extra shadow pass.
