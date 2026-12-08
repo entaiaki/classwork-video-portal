@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#27242b">
+  <meta name="theme-color" content="#f1dfcf">
   <meta name="description" content="Maya 课堂作品集。观看项目陈述、游戏演示和互动体验的现场选段。">
   <title>Maya 作品放映室 · Frame Index</title>
   <script>
@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/collection.css">
   <script defer src="assets/js/collection.js"></script>
+  <script defer src="assets/js/ribbon.js"></script>
   <script defer src="assets/js/showcase.js"></script>
 </head>
 <body id="top">
@@ -25,25 +26,34 @@
     </nav>
   </div>
   <header class="prologue" id="prologue">
+    <div class="light-field" aria-hidden="true"><i></i><i></i><canvas id="silk-light"></canvas></div>
     <div class="hero shell">
       <div class="hero-copy">
-        <p class="kicker"><i class="bracket" aria-hidden="true"></i> MAYA / CLASSWORK FILMS</p>
+        <p class="kicker"><i class="bracket" aria-hidden="true"></i> MAYA　/　CLASSWORK FILMS</p>
         <h1><span>Maya</span><strong data-en="Screening room">作品放映室</strong></h1>
-        <p class="intro" data-en="Five class projects, from oral history and shared worlds to a cup of tea. Watch the original presentations and live demos.">从口述记忆、共建世界，到一杯茶的跨文化体验。看五部课堂作品如何被讲述、被演示。</p>
+        <p class="intro" data-en="Watch the silk animation, step into a wuxia game, and hear the stories behind the projects.">看一只蚕走进动画，跟一支粮队踏入江湖。沿着课堂的镜头，遇见每部作品和讲述它的人。</p>
         <a class="hero-cta" href="#works" data-en="Browse all projects">浏览全部作品</a>
       </div>
       <div class="hero-exhibit">
-        <a id="feature-link" class="slide" href="studio/?work=shuyi">
-          <div class="slide-photo"><img id="hero-image" src="media/works/shuyi/cover.jpg" alt="" fetchpriority="high"></div>
-          <div class="slide-caption"><span><small data-en="Featured project">当前放映</small><b id="hero-name">述忆</b></span><i class="play-symbol" aria-hidden="true"></i></div>
+        <a id="feature-link" class="slide" href="studio/?work=silk-road">
+          <div class="slide-photo"><img id="hero-image" src="media/works/silk-road/animation.jpg" alt="" fetchpriority="high"></div>
+          <div class="slide-caption">
+            <span class="caption-copy"><small id="hero-category">丝路与动画</small><b id="hero-name">从蚕到丝绸之路</b></span>
+            <i class="play-symbol" aria-hidden="true"></i>
+          </div>
         </a>
-        <div id="selector" class="selector" role="group" aria-label="Featured projects"></div>
+        <div class="film-dock">
+          <button id="prev-feature" class="step previous" type="button" aria-label="上一部作品"></button>
+          <div id="selector" class="selector" role="group" aria-label="切换作品"></div>
+          <button id="next-feature" class="step next" type="button" aria-label="下一部作品"></button>
+          <span id="frame-count" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
   </header>
   <main class="paper" id="works">
     <div class="shell">
-      <header class="archive-head"><div><p class="kicker">MAYA / FILM INDEX</p><h2 data-en="Projects">全部作品</h2></div><span id="total"></span></header>
+      <header class="archive-head"><div><p class="kicker">FILM INDEX</p><h2 data-en="Projects">全部作品</h2></div><span id="total"></span></header>
       <div class="archive-layout">
         <nav class="directory" id="directory" aria-label="Project index"></nav>
         <div id="projects" aria-live="off"></div>

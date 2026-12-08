@@ -14,6 +14,13 @@
     if (text) node.textContent = text;
     return node;
   }
+  function positionLens() {
+    const strip = $("selector"), button = strip.children[featured];
+    if (!button) return;
+    strip.style.setProperty("--lens-x",button.offsetLeft + "px");
+    strip.style.setProperty("--lens-width",button.offsetWidth + "px");
+  }
+  new ResizeObserver(positionLens).observe($("selector"));
   function select(i, animate = false) {
     const image = $("hero-image");
     const host = image.parentElement;
@@ -33,6 +40,10 @@
     $("hero-image").src = FrameCollection.url(project.cover);
     $("hero-image").style.objectPosition = project.id === "shuyi" ? "50% 27%" : "center";
     $("hero-name").textContent = project.title[lang];
+    $("hero-category").textContent = project.category[lang];
+    $("frame-count").textContent = number(i + 1) + " / " + number(projects.length);
+    $("prologue").dataset.work = project.id;
+    positionLens();
     $("feature-link").href = FrameCollection.detail(project.id,lang);
     [...$("selector").children].forEach((button,j) => button.setAttribute("aria-pressed",String(i === j)));
   }
@@ -51,7 +62,12 @@
     const cards = [...$("projects").children];
     if (!cards.length) return;
     const readingLine = Math.min(innerHeight * .36, 270);
-    const active = progress >= .995 ? cards.at(-1) : cards.findLast(card => card.getBoundingClientRect().top <= readingLine) || cards[0];
+    const visibleRow = cards.filter(card => card.getBoundingClientRect().top <= readingLine);
+    const last = visibleRow.at(-1) || cards[0];
+    const rowTop = last.getBoundingClientRect().top;
+    const row = cards.filter(card => Math.abs(card.getBoundingClientRect().top - rowTop) < 3);
+    const selected = row.find(card => "#" + card.id === location.hash);
+    const active = progress >= .995 ? cards.at(-1) : selected || row[0];
     if (currentRow !== active) { mark(active.id); currentRow = active; }
   }
   function onScroll() {
@@ -59,6 +75,33 @@
   }
   window.addEventListener("scroll",onScroll,{passive:true});
   window.addEventListener("resize",onScroll);
+  window.addEventListener("hashchange",onScroll);
+  function step(offset) {
+    if (projects.length) select((featured + offset + projects.length) % projects.length, true);
+  }
+  $("prev-feature").addEventListener("click", () => step(-1));
+  $("next-feature").addEventListener("click", () => step(1));
+  let touchStart, swiped = false;
+  const slide = $("feature-link");
+  slide.addEventListener("pointerdown", e => {
+    swiped = false;
+    touchStart = e.pointerType === "touch" ? [e.clientX,e.clientY] : null;
+  });
+  slide.addEventListener("pointercancel", () => { touchStart = null; });
+  slide.addEventListener("pointerup", e => {
+    if (!touchStart) return;
+    const dx = e.clientX - touchStart[0], dy = e.clientY - touchStart[1];
+    touchStart = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true; step(dx < 0 ? 1 : -1);
+    }
+  });
+  slide.addEventListener("click", e => { if (swiped && e.detail) e.preventDefault(); swiped = false; });
+  slide.addEventListener("pointermove", e => {
+    if (reducedMotion.matches || e.pointerType !== "mouse") return;
+    const r = slide.getBoundingClientRect();
+    slide.style.setProperty("--glint", (100 * (e.clientX-r.left)/r.width).toFixed(1) + "%");
+  });
   $("selector").addEventListener("keydown", e => {
     if (!projects.length || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
     e.preventDefault();
@@ -100,6 +143,9 @@
     captions.forEach(node => { node.textContent = node.dataset[lang]; });
     $("lang").textContent = tr("EN","中文");
     $("lang").setAttribute("aria-label",tr("Switch to English","切换到中文"));
+    $("prev-feature").setAttribute("aria-label", tr("上一部作品", "Previous project"));
+    $("next-feature").setAttribute("aria-label", tr("下一部作品", "Next project"));
+    $("selector").setAttribute("aria-label", tr("切换作品", "Choose a project"));
     if (!projects.length) return;
     const count = projects.reduce((sum,p) => sum + p.groups.length,0);
     $("total").textContent = tr(projects.length + " 部作品 / " + count + " 个选段",projects.length + " projects / " + count + " excerpts");

@@ -1,6 +1,102 @@
 {
   "projects": [
     {
+      "id": "silk-road",
+      "title": {
+        "zh": "从蚕到丝绸之路",
+        "en": "From Silkworm to Silk Road"
+      },
+      "recorded": "2026-11-27",
+      "category": {
+        "zh": "丝路与动画",
+        "en": "Silk and animation"
+      },
+      "summary": {
+        "zh": "一只蚕走进织布机，也走进丝路故事。看课堂放映的动画，再听团队讲它如何从分镜变成影片。",
+        "en": "A silkworm, a loom and the Silk Road. Watch the animation, then follow the team from storyboard to finished film."
+      },
+      "cover": "media/works/silk-road/animation.jpg",
+      "featured": "animation",
+      "segments": [
+        {
+          "id": "animation",
+          "title": {
+            "zh": "一根丝的旅程",
+            "en": "A silk thread’s journey"
+          },
+          "note": {
+            "zh": "看团队在课堂放映的动画，跟着角色走进纺织场景。",
+            "en": "The classroom screening follows the characters into a weaving scene."
+          },
+          "seconds": 52,
+          "video": "media/works/silk-road/animation.mp4",
+          "cover": "media/works/silk-road/animation.jpg"
+        },
+        {
+          "id": "six-steps",
+          "title": {
+            "zh": "动画是怎样做出来的",
+            "en": "How the animation was made"
+          },
+          "note": {
+            "zh": "团队用六步流程讲解动画制作。",
+            "en": "The team breaks down its animation process into six steps."
+          },
+          "seconds": 40,
+          "video": "media/works/silk-road/six-steps.mp4",
+          "cover": "media/works/silk-road/six-steps.jpg"
+        }
+      ]
+    },
+    {
+      "id": "grain-road",
+      "title": {
+        "zh": "押粮路上的义与利",
+        "en": "Duty and Profit on the Grain Road"
+      },
+      "recorded": "2026-11-20",
+      "category": {
+        "zh": "武侠互动叙事",
+        "en": "Interactive wuxia"
+      },
+      "summary": {
+        "zh": "十二站押粮路，玩家要在途中做选择。这场演示从角色出身讲到游戏怎样抵达玩家和课堂。",
+        "en": "A grain convoy makes twelve stops. The presentation moves from a player’s choice of origin to how the game might reach players and classrooms."
+      },
+      "cover": "media/works/grain-road/origins.jpg",
+      "featured": "origins",
+      "segments": [
+        {
+          "id": "origins",
+          "title": {
+            "zh": "选择你的江湖出身",
+            "en": "Choose your origin"
+          },
+          "note": {
+            "zh": "团队在游戏现场演示中介绍三种出身与语言切换。",
+            "en": "The live game demonstration introduces three character origins and its language switch."
+          },
+          "seconds": 47,
+          "video": "media/works/grain-road/origins.mp4",
+          "cover": "media/works/grain-road/origins.jpg"
+        },
+        {
+          "id": "audience",
+          "title": {
+            "zh": "免费游戏如何走进课堂",
+            "en": "From free play to the classroom"
+          },
+          "note": {
+            "zh": "团队讲解面向玩家的可选内容和教育授权方案。",
+            "en": "The presenters discuss optional content for players and proposed educational licences."
+          },
+          "seconds": 39,
+          "video": "media/works/grain-road/audience.mp4",
+          "cover": "media/works/grain-road/audience.jpg"
+        }
+      ]
+    },
+    {
       "id": "shuyi",
       "title": {
         "zh": "述忆",
